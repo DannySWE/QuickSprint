@@ -1,13 +1,13 @@
 ## WORKSPACE EXECUTIVE SUMMARY (YAML)
-# Generated: 2026-09-30T15:59:23.5403312-04:00
+# Generated: 2026-11-14T00:03:19.3904716-05:00
 # Root: C:\Users\danny\source\repos\SprintPlannerDashboard
 Architecture:
   Type: Backend (C#/.NET)
-  Scale: 87 relevant source files
+  Scale: 160 relevant source files
   Components: 0
   Controllers: 0
   Models: 0
-  Services: 0
+  Services: 1
 ---
 - File: SprintPlannerDashboard.Application\SprintPlannerDashboard.Application.csproj
   Preview: "<Project Sdk='Microsoft.NET.Sdk'>  <PropertyGroup>   <TargetFramework>net10.0</TargetFramework>   <ImplicitUsings>enable</ImplicitUsings>   <Nullable>..."
@@ -49,18 +49,21 @@ Architecture:
 - File: SprintPlannerDashboard.Application\DTOs\BaseDto.cs
   Preview: "using System; using System.Collections.Generic; using System.Text; namespace SprintPlannerDashboard.Application.DTOs {   public record BaseDto   {   }..."
 - File: SprintPlannerDashboard.Application\Mappers\BacklogItemMapper.cs
+  Symbols: [ToEntityFromCreateDto, ToEntityFromUpdateDto, ToDto, ToEntity, ToEntity, BacklogItem, BacklogItem, BacklogItemMapper]
   Preview: "using PrintPlannerDashboard.Domain.Entites; using SprintPlannerDashboard.Application.DTOs; using SprintPlannerDashboard.Application.DTOs.BacklogItemDt..."
 - File: SprintPlannerDashboard.Application\Mappers\ProjectBoardMapper.cs
-  Symbols: [ToEntityFromUpdateDto, ProjectBoardMapper, ToEntity, ToEntity, ToDto, ToEntityFromCreateDto]
+  Symbols: [ToEntityFromCreateDto, ToEntityFromUpdateDto, ToDto, ToEntity, ToEntity, ProjectBoardMapper]
   Preview: "using PrintPlannerDashboard.Domain.Entites; using System.Collections.Generic; using System.Linq; using System; using SprintPlannerDashboard.Applicatio..."
 - File: SprintPlannerDashboard.Application\Mappers\ProjectMapper.cs
-  Symbols: [ToEntityFromUpdateDto, ToEntity, ToEntity, Project, Project, Project, ToDto, ToEntityFromCreateDto, ProjectMapper]
   Preview: "using PrintPlannerDashboard.Domain.Entites; using SprintPlannerDashboard.Application.DTOs; using SprintPlannerDashboard.Application.DTOs.ProjectBoardD..."
 - File: SprintPlannerDashboard.Application\Mappers\ProjectTaskMapper.cs
+  Symbols: [ToEntityFromCreateDto, ToEntityFromUpdateDto, ToDto, ToEntity, ToEntity, ProjectTaskMapper]
   Preview: "using PrintPlannerDashboard.Domain.Entites; using SprintPlannerDashboard.Application.DTOs; using SprintPlannerDashboard.Application.DTOs.ProjectTaskDt..."
 - File: SprintPlannerDashboard.Application\Mappers\SprintMapper.cs
-  Symbols: [ToEntityFromUpdateDto, ToDtoList, ToEntity, ToEntity, ToDto, ToEntityFromCreateDto, SprintMapper]
+  Symbols: [ToDtoList, ToEntityFromCreateDto, ToEntityFromUpdateDto, ToDto, ToEntity, ToEntity, SprintMapper]
   Preview: "using PrintPlannerDashboard.Domain.Entites; using SprintPlannerDashboard.Application.DTOs; using SprintPlannerDashboard.Application.DTOs.BacklogItemDt..."
+- File: SprintPlannerDashboard.Application\Services\TokenService.cs
+  Preview: "using Microsoft.AspNetCore.Identity; using Microsoft.Extensions.Configuration; using Microsoft.IdentityModel.Tokens; using SprintPlannerDashboard.Doma..."
 - File: sprintplannerdashboard.client\.vscode\extensions.json
   Preview: "{  // For more information, visit: https://go.microsoft.com/fwlink/?linkid=827846  'recommendations': ['angular.ng-template'] } "
 - File: sprintplannerdashboard.client\.vscode\launch.json
@@ -70,12 +73,12 @@ Architecture:
 - File: sprintplannerdashboard.client\.vscode\tasks.json
   Preview: "{  // For more information, visit: https://go.microsoft.com/fwlink/?LinkId=733558  'version': '2.0.0',  'tasks': [   {    'type': 'npm',    'script': ..."
 - File: sprintplannerdashboard.client\src\main.ts
-  Preview: "import { platformBrowser } from '@angular/platform-browser'; import { AppModule } from './app/app-module'; platformBrowser().bootstrapModule(AppModule..."
+  Preview: "import { platformBrowser, BrowserModule, bootstrapApplication } from '@angular/platform-browser'; import { provideBrowserGlobalErrorListeners, importP..."
 - File: sprintplannerdashboard.client\src\proxy.conf.js
   Preview: "const { env } = require('process'); const target = env.ASPNETCORE_HTTPS_PORT ? `https://localhost:${env.ASPNETCORE_HTTPS_PORT}` :  env.ASPNETCORE_URLS..."
 - File: SprintPlannerDashboard.Domain\Entites\BacklogItem.cs
   Symbols: [BacklogItem]
-  Preview: "using System; using System.Collections.Generic; using System.ComponentModel.DataAnnotations; using System.Text; namespace PrintPlannerDashboard.Domain..."
+  Preview: "using SprintPlannerDashboard.Domain.Enums; using System; using System.Collections.Generic; using System.ComponentModel.DataAnnotations; using System.T..."
 - File: SprintPlannerDashboard.Domain\Entites\Project.cs
   Symbols: [Project]
   Preview: "using System; using System.Collections.Generic; using System.ComponentModel.DataAnnotations; using System.Text; namespace PrintPlannerDashboard.Domain..."
@@ -87,12 +90,14 @@ Architecture:
   Preview: "using System; using System.Collections.Generic; using System.ComponentModel.DataAnnotations; using System.ComponentModel.DataAnnotations.Schema; using..."
 - File: SprintPlannerDashboard.Domain\Entites\Sprint.cs
   Symbols: [Sprint]
-  Preview: "using SprintPlannerDashboard.Application.Enums; using System; using System.Collections.Generic; using System.ComponentModel.DataAnnotations; using Sys..."
+  Preview: "using SprintPlannerDashboard.Domain.Enums; using System; using System.Collections.Generic; using System.ComponentModel.DataAnnotations; using System.T..."
 - File: SprintPlannerDashboard.Domain\Entites\SprintPlannerUser.cs
   Symbols: [SprintPlannerUser]
   Preview: "using Microsoft.AspNetCore.Identity; using System; using System.Collections.Generic; using System.Text; namespace SprintPlannerDashboard.Domain.Entite..."
+- File: SprintPlannerDashboard.Domain\Enums\BacklogItemStatus.cs
+  Preview: "using System; using System.Collections.Generic; using System.Text; namespace SprintPlannerDashboard.Domain.Enums {   public enum BacklogItemStatus   {..."
 - File: SprintPlannerDashboard.Domain\Enums\SprintStatus.cs
-  Preview: "using System; using System.Collections.Generic; using System.Text; namespace SprintPlannerDashboard.Application.Enums {   public enum SprintStatus   {..."
+  Preview: "using System; using System.Collections.Generic; using System.Text; namespace SprintPlannerDashboard.Domain.Enums {   public enum SprintStatus   {     ..."
 - File: SprintPlannerDashboard.Domain\Interfaces\IGenericRepository.cs
   Symbols: [IGenericRepository]
   Preview: "using PrintPlannerDashboard.Domain.Entites; using System; using System.Collections.Generic; using System.Text; namespace SprintPlannerDashboard.Domain..."
@@ -106,16 +111,16 @@ Architecture:
   Symbols: [SprintPlannerUserDbContext]
   Preview: "using Microsoft.AspNetCore.Identity.EntityFrameworkCore; using Microsoft.EntityFrameworkCore; using SprintPlannerDashboard.Domain.Entites; namespace S..."
 - File: SprintPlannerDashboard.Server\Endpoints\BacklogItemEndpoints.cs
-  Symbols: [BacklogItemEndpoints, Back, MapBacklogItemEndpoints]
+  Symbols: [Back]
   Preview: "using Microsoft.AspNetCore.Builder; using Microsoft.AspNetCore.Routing; using SprintPlannerDashboard.Server.Config; using SprintPlannerDashboard.Serve..."
 - File: SprintPlannerDashboard.Server\Endpoints\ProjectBoardEndpoints.cs
   Symbols: [ProjectBoardEndpoints, MapProjectBoardEndpoints]
   Preview: "using SprintPlannerDashboard.Server.Config; using SprintPlannerDashboard.Server.Handlers; namespace SprintPlannerDashboard.Server.Endpoints {   public..."
 - File: SprintPlannerDashboard.Server\Endpoints\ProjectEndpoints.cs
-  Symbols: [ProjectEndpoints, MapSprintProjectEndpoints]
+  Symbols: [ProjectEndpoints]
   Preview: "using Microsoft.IdentityModel.Tokens; using SprintPlannerDashboard.Server.Config; using SprintPlannerDashboard.Server.Handlers; namespace SprintPlanne..."
 - File: SprintPlannerDashboard.Server\Endpoints\ProjectTaskEndpoints.cs
-  Symbols: [MapProjectTaskEndpoints, ProjectTaskEndpoints]
+  Symbols: [ProjectTaskEndpoints]
   Preview: "using SprintPlannerDashboard.Server.Config; using SprintPlannerDashboard.Server.Handlers; namespace SprintPlannerDashboard.Server.Endpoints {   public..."
 - File: SprintPlannerDashboard.Server\Endpoints\SprintEndpoints.cs
   Symbols: [SprintEndPoints, MapSprintEndpoints]
@@ -124,31 +129,41 @@ Architecture:
   Symbols: [UserEndpoints]
   Preview: "using Microsoft.AspNetCore.Authorization; using SprintPlannerDashboard.Server.Config; using SprintPlannerDashboard.Server.Handlers; namespace SprintPl..."
 - File: SprintPlannerDashboard.Server\Handlers\BacklogItemHandler.cs
-  Symbols: [UpdateBacklogItemAsync, CreateBacklogItemAsync, DeleteBacklogItemAsync, GetBacklogItemsForSprintAsync, GetBacklogItemAsync, BacklogItemHandler, GetAllBacklogItemsAsync, catch, catch, catch, catch, catch]
+  Symbols: [CreateBacklogItemAsync, GetBacklogItemsForSprintAsync, GetBacklogItemAsync, BacklogItemHandler, catch, catch, catch, catch, catch, catch, UpdateBacklogItemAsync, DeleteBacklogItemAsync, GetAllBacklogItemsAsync]
   Preview: "using Microsoft.AspNetCore.Mvc; using SprintPlannerDashboard.Application.DTOs.BacklogItemDtos; using SprintPlannerDashboard.Server.Repositories; using..."
 - File: SprintPlannerDashboard.Server\Handlers\ProjectBoardHandler.cs
-  Symbols: [CreateProjectBoardAsync, GetAllProjectBoardsAsync, GetAllProjectBoardsFromProjectAsync, ProjectBoardHandler, UpdateProjectBoardAsync, GetProjectBoardAsync, ProjectBoard, catch, catch, catch, catch, catch]
+  Symbols: [UpdateProjectBoardAsync, GetProjectBoardAsync, CreateProjectBoardAsync, GetAllProjectBoardsAsync, DeleteProjectBoard, catch, catch, catch, catch, catch, ProjectBoard, GetAllProjectBoardsFromProjectAsync, ProjectBoardHandler]
   Preview: "using Microsoft.AspNetCore.Mvc; using PrintPlannerDashboard.Domain.Entites; using SprintPlannerDashboard.Application.DTOs.ProjectBoardDtos; using Spri..."
 - File: SprintPlannerDashboard.Server\Handlers\ProjectTaskHandler.cs
-  Symbols: [GetProjectTaskAsync, ProjectTaskHandler, GetProjectTasksForBacklogItemIdAsync, UpdateProjectTaskAsync, DeleteProjectTaskAsync, GetAllProjectTasksAsync, catch, catch, catch, catch, catch]
+  Symbols: [GetAllProjectTasksAsync, GetProjectTaskAsync, GetProjectTasksForBacklogItemIdAsync, catch, catch, catch, catch, catch, UpdateProjectTaskAsync, DeleteProjectTaskAsync, ProjectTaskHandler]
   Preview: "using Microsoft.AspNetCore.Mvc; using SprintPlannerDashboard.Application.DTOs.ProjectTaskDtos; using SprintPlannerDashboard.Server.Repositories; using..."
 - File: SprintPlannerDashboard.Server\Handlers\SprintHandler.cs
-  Symbols: [CreateSprintAsync, SprintHandler, GetSprintAsync, DeleteAsync, GetAllSprintsAsync, GetBacklogItemsFromSprintAsync, catch, catch, catch, catch, catch, UpdateAsync]
+  Symbols: [DeleteAsync, GetBacklogItemsFromSprintAsync, UpdateAsync, GetAllSprintsAsync, catch, catch, catch, catch, catch, SprintHandler, GetSprintAsync, CreateSprintAsync]
   Preview: "using Microsoft.AspNetCore.Mvc; using Microsoft.EntityFrameworkCore.Migrations.Operations; using Microsoft.Extensions.Diagnostics.HealthChecks; using ..."
 - File: SprintPlannerDashboard.Server\Handlers\SprintPlannerUserHandler.cs
   Preview: "using Microsoft.AspNetCore.Authorization; using Microsoft.AspNetCore.Identity; using Microsoft.AspNetCore.Mvc; using Microsoft.IdentityModel.Tokens; u..."
 - File: SprintPlannerDashboard.Server\Handlers\SprintProjectHandler.cs
-  Symbols: [GetAllProjectAsync, DeleteSprintProject, UpdateSprintProjectAsync, CreateSprintProjectAsync, SprintProjectHandler, GetSprintProjectAsync, catch, catch, catch, catch]
+  Symbols: [UpdateSprintProjectAsync, GetSprintProjectAsync, catch, catch, catch, catch, DeleteSprintProject, CreateSprintProjectAsync, GetAllProjectAsync, SprintProjectHandler]
   Preview: "using Microsoft.AspNetCore.Mvc; using Microsoft.EntityFrameworkCore.Migrations.Operations; using Microsoft.Extensions.Diagnostics.HealthChecks; using ..."
-- File: SprintPlannerDashboard.Server\Migrations\20260929155844_initV2.cs
-  Symbols: [initV2]
+- File: SprintPlannerDashboard.Server\Migrations\20261014193419_sprintDatabase.cs
+  Symbols: [sprintDatabase]
   Preview: "using System; using Microsoft.EntityFrameworkCore.Migrations; #nullable disable namespace SprintPlannerDashboard.Server.Migrations {   /// <inheritdoc..."
-- File: SprintPlannerDashboard.Server\Migrations\20260929155844_initV2.Designer.cs
+- File: SprintPlannerDashboard.Server\Migrations\20261014193419_sprintDatabase.Designer.cs
   Preview: "// <auto-generated /> using System; using Microsoft.EntityFrameworkCore; using Microsoft.EntityFrameworkCore.Infrastructure; using Microsoft.EntityFra..."
-- File: SprintPlannerDashboard.Server\Migrations\20260929161449_initV3.cs
-  Symbols: [initV3]
+- File: SprintPlannerDashboard.Server\Migrations\20261019210459_sprintEntityUpdate.cs
+  Symbols: [sprintEntityUpdate]
   Preview: "using Microsoft.EntityFrameworkCore.Migrations; #nullable disable namespace SprintPlannerDashboard.Server.Migrations {   /// <inheritdoc />   public p..."
-- File: SprintPlannerDashboard.Server\Migrations\20260929161449_initV3.Designer.cs
+- File: SprintPlannerDashboard.Server\Migrations\20261019210459_sprintEntityUpdate.Designer.cs
+  Preview: "// <auto-generated /> using System; using Microsoft.EntityFrameworkCore; using Microsoft.EntityFrameworkCore.Infrastructure; using Microsoft.EntityFra..."
+- File: SprintPlannerDashboard.Server\Migrations\20261021021417_backlogItemEntityUpdate.cs
+  Symbols: [backlogItemEntityUpdate]
+  Preview: "using Microsoft.EntityFrameworkCore.Migrations; #nullable disable namespace SprintPlannerDashboard.Server.Migrations {   /// <inheritdoc />   public p..."
+- File: SprintPlannerDashboard.Server\Migrations\20261021021417_backlogItemEntityUpdate.Designer.cs
+  Preview: "// <auto-generated /> using System; using Microsoft.EntityFrameworkCore; using Microsoft.EntityFrameworkCore.Infrastructure; using Microsoft.EntityFra..."
+- File: SprintPlannerDashboard.Server\Migrations\20261111223819_backlogitemv3.cs
+  Symbols: [backlogitemv3]
+  Preview: "using Microsoft.EntityFrameworkCore.Migrations; #nullable disable namespace SprintPlannerDashboard.Server.Migrations {   /// <inheritdoc />   public p..."
+- File: SprintPlannerDashboard.Server\Migrations\20261111223819_backlogitemv3.Designer.cs
   Preview: "// <auto-generated /> using System; using Microsoft.EntityFrameworkCore; using Microsoft.EntityFrameworkCore.Infrastructure; using Microsoft.EntityFra..."
 - File: SprintPlannerDashboard.Server\Migrations\SprintPlannerDbContextModelSnapshot.cs
   Preview: "// <auto-generated /> using System; using Microsoft.EntityFrameworkCore; using Microsoft.EntityFrameworkCore.Infrastructure; using Microsoft.EntityFra..."
@@ -164,7 +179,7 @@ Architecture:
   Symbols: [ProjectTaskRepository]
   Preview: "using Microsoft.EntityFrameworkCore; using PrintPlannerDashboard.Domain.Entites; using SprintPlannerDashboard.Server.Data; namespace SprintPlannerDash..."
 - File: SprintPlannerDashboard.Server\Repositories\SprintProjectBoardRepository.cs
-  Symbols: [SprintProjectBoardRepository]
+  Symbols: [SprintProjectBoardRepository, GetByPublicId, GetAllWithNavigationProperties, catch, catch, GetByPublicIdAsync, GetProjectBoardWithBacklogitemsAndSprintsAsync]
   Preview: "using Microsoft.EntityFrameworkCore; using PrintPlannerDashboard.Domain.Entites; using SprintPlannerDashboard.Server.Data; namespace SprintPlannerDash..."
 - File: SprintPlannerDashboard.Server\Repositories\SprintProjectRepository.cs
   Preview: "using Microsoft.EntityFrameworkCore; using Microsoft.IdentityModel.Tokens; using PrintPlannerDashboard.Domain.Entites; using SprintPlannerDashboard.Do..."
@@ -201,20 +216,166 @@ Architecture:
 - File: SprintPlannerDashboard.Application\DTOs\ProjectTaskDtos\UpdateProjectTaskDto.cs
   Preview: "using System; using System.Collections.Generic; using System.Text; namespace SprintPlannerDashboard.Application.DTOs.ProjectTaskDtos {   public record..."
 - File: SprintPlannerDashboard.Application\DTOs\SprintDtos\CreateSprintDto.cs
-  Preview: "using SprintPlannerDashboard.Application.DTOs.BacklogItemDtos; using SprintPlannerDashboard.Application.Enums; using System; using System.Collections...."
+  Preview: "using SprintPlannerDashboard.Application.DTOs.BacklogItemDtos; using System; using System.Collections.Generic; using System.Text; namespace SprintPlan..."
 - File: SprintPlannerDashboard.Application\DTOs\SprintDtos\SprintDto.cs
-  Preview: "using SprintPlannerDashboard.Application.DTOs.BacklogItemDtos; using SprintPlannerDashboard.Application.Enums; using System; using System.Collections...."
+  Preview: "using SprintPlannerDashboard.Application.DTOs.BacklogItemDtos; using System; using System.Collections.Generic; using System.ComponentModel.DataAnnotat..."
 - File: SprintPlannerDashboard.Application\DTOs\SprintDtos\UpdateSprintDto.cs
-  Preview: "using SprintPlannerDashboard.Application.DTOs.BacklogItemDtos; using SprintPlannerDashboard.Application.Enums; using System; using System.Collections...."
+  Preview: "using SprintPlannerDashboard.Application.DTOs.BacklogItemDtos; using System; using System.Collections.Generic; using System.Text; namespace SprintPlan..."
 - File: SprintPlannerDashboard.Application\DTOs\SprintPlannerUserDtos\UserDto.cs
   Preview: "using System; using System.Collections.Generic; using System.Text; namespace SprintPlannerDashboard.Application.DTOs.SprintPlannerUserDtos {   public ..."
-- File: sprintplannerdashboard.client\src\app\app-module.ts
-  Preview: "import { HttpClientModule } from '@angular/common/http'; import { NgModule, provideBrowserGlobalErrorListeners } from '@angular/core'; import { Browse..."
+- File: SprintPlannerDashboard.Application\DTOs\TokenDtos\TokenDto.cs
+  Preview: "using System; using System.Collections.Generic; using System.Text; namespace SprintPlannerDashboard.Application.DTOs.TokenDtos {   public record Token..."
 - File: sprintplannerdashboard.client\src\app\app-routing-module.ts
-  Symbols: [AppRoutingModule]
-  Preview: "import { NgModule } from '@angular/core'; import { RouterModule, Routes } from '@angular/router'; const routes: Routes = []; @NgModule({  imports: [Ro..."
+  Preview: "import { NgModule } from '@angular/core'; import { RouterModule, Routes } from '@angular/router'; import { HomeComponent } from './features/home/home...."
 - File: sprintplannerdashboard.client\src\app\app.spec.ts
   Preview: "import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing'; import { ComponentFixture, TestBed } from '@angular/cor..."
 - File: sprintplannerdashboard.client\src\app\app.ts
-  Symbols: [WeatherForecast]
-  Preview: "import { HttpClient } from '@angular/common/http'; import { Component, OnInit, signal } from '@angular/core'; interface WeatherForecast {  date: strin..."
+  Preview: "import { HttpClient } from '@angular/common/http'; import { Component, inject, OnInit, signal } from '@angular/core'; import { RouterOutlet } from '@a..."
+- File: sprintplannerdashboard.client\src\app\shared\paths.ts
+  Preview: "export const LOCAL_STORAGE_TOKEN_KEY = 'token';"
+- File: sprintplannerdashboard.client\src\app\core\auth\auth-guard.spec.ts
+  Preview: "import { TestBed } from '@angular/core/testing'; import { CanActivateFn } from '@angular/router'; import { authGuard } from './auth-guard'; describe('..."
+- File: sprintplannerdashboard.client\src\app\core\auth\auth-guard.ts
+  Preview: "import { inject } from '@angular/core'; import { CanActivateChildFn, Router } from '@angular/router'; import { AuthService } from './auth.service'; ex..."
+- File: sprintplannerdashboard.client\src\app\core\auth\auth-interceptor.spec.ts
+  Preview: "import { TestBed } from '@angular/core/testing'; import { HttpInterceptorFn } from '@angular/common/http'; import { authInterceptor } from './auth-int..."
+- File: sprintplannerdashboard.client\src\app\core\auth\auth-interceptor.ts
+  Preview: "import { HttpInterceptorFn, HttpErrorResponse } from '@angular/common/http'; import { inject } from '@angular/core'; import { catchError, switchMap, t..."
+- File: sprintplannerdashboard.client\src\app\core\auth\auth.service.spec.ts
+  Preview: "import { TestBed } from '@angular/core/testing'; import { AuthService } from './auth.service'; describe('AuthService', () => {  let service: AuthServi..."
+- File: sprintplannerdashboard.client\src\app\core\auth\auth.service.ts
+  Preview: "import { HttpClient, httpResource } from '@angular/common/http'; import { inject, Service } from '@angular/core'; import { LoginFormModel } from '../...."
+- File: sprintplannerdashboard.client\src\app\features\dashboard\dashboard.component.spec.ts
+  Preview: "import { ComponentFixture, TestBed } from '@angular/core/testing'; import { DashboardComponent } from './dashboard.component'; describe('DashboardComp..."
+- File: sprintplannerdashboard.client\src\app\features\dashboard\dashboard.component.ts
+  Preview: "import { Component, inject, OnInit } from '@angular/core'; import { AuthService } from '../../core/auth/auth.service'; import { Router, RouterOutlet }..."
+- File: sprintplannerdashboard.client\src\app\features\home\home.component.spec.ts
+  Preview: "import { ComponentFixture, TestBed } from '@angular/core/testing'; import { HomeComponent } from './home.component'; describe('HomeComponent', () => {..."
+- File: sprintplannerdashboard.client\src\app\features\home\home.component.ts
+  Preview: "import { Component } from '@angular/core'; import { LoginComponent } from '../user/login/login.component'; @Component({  selector: 'quicksprint-home',..."
+- File: sprintplannerdashboard.client\src\app\features\user\login\login.component.spec.ts
+  Preview: "import { ComponentFixture, TestBed } from '@angular/core/testing'; import { LoginComponent } from './login.component'; describe('LoginComponent', () =..."
+- File: sprintplannerdashboard.client\src\app\features\user\login\login.component.ts
+  Preview: "import { Component, inject, OnInit, signal } from '@angular/core'; import { AuthService } from '../../../core/auth/auth.service'; import { LoginFormMo..."
+- File: sprintplannerdashboard.client\src\app\features\user\register\register.component.spec.ts
+  Preview: "import { ComponentFixture, TestBed } from '@angular/core/testing'; import { RegisterComponent } from './register.component'; describe('RegisterCompone..."
+- File: sprintplannerdashboard.client\src\app\features\user\register\register.component.ts
+  Preview: "import { Component, inject, OnInit, signal } from '@angular/core'; import { AuthService } from '../../../core/auth/auth.service'; import { RegisterFor..."
+- File: sprintplannerdashboard.client\src\app\shared\features\side-nav\side-nav.component.spec.ts
+  Preview: "import { ComponentFixture, TestBed } from '@angular/core/testing'; import { SideNavComponent } from './side-nav.component'; describe('SideNavComponent..."
+- File: sprintplannerdashboard.client\src\app\shared\features\side-nav\side-nav.component.ts
+  Preview: "import { Component, inject } from '@angular/core'; import { AuthService } from '../../../core/auth/auth.service'; import { Router, RouterLink } from '..."
+- File: sprintplannerdashboard.client\src\app\features\dashboard\projects\models\backlog-item-model.ts
+  Symbols: [BacklogItemModel]
+  Preview: "import { TaskModel } from './task-model'; export interface BacklogItemModel{   publicId: string;   title: string;   status: string;   description: str..."
+- File: sprintplannerdashboard.client\src\app\features\dashboard\projects\models\create-backlog-item-model.ts
+  Preview: "export interface CreateBacklogItemModel{   title: string;   description: string;   storyPoints: number;   status: string }"
+- File: sprintplannerdashboard.client\src\app\features\dashboard\projects\models\create-project-board-model.ts
+  Symbols: [CreateProjectBoardModel, CreateProjectBoardModel]
+  Preview: "export interface CreateProjectBoardModel {   name: string }"
+- File: sprintplannerdashboard.client\src\app\features\dashboard\projects\models\create-project-model.ts
+  Symbols: [CreateProjectModel]
+  Preview: "export interface CreateProjectModel{   name: string   projectOwnerId: string }"
+- File: sprintplannerdashboard.client\src\app\features\dashboard\projects\models\create-sprint-model.ts
+  Symbols: [CreateSprintModel, CreateSprintModel]
+  Preview: "export interface CreateSprintModel{   name: string;   goal: string;   status: string;   startDate: Date;   endDate: Date; }"
+- File: sprintplannerdashboard.client\src\app\features\dashboard\projects\models\create-task-model.ts
+  Preview: "export interface CreateTaskModel{   title: string;   inProgress: boolean;   complete: boolean;   estimatedHoursForCompletion: number; }"
+- File: sprintplannerdashboard.client\src\app\features\dashboard\projects\models\project-board-model.ts
+  Symbols: [ProjectBoardModel]
+  Preview: "import { BacklogItemModel } from './backlog-item-model' import { SprintModel } from './sprint-model' export interface ProjectBoardModel {   publicId: ..."
+- File: sprintplannerdashboard.client\src\app\features\dashboard\projects\models\project-model.ts
+  Symbols: [ProjectModel]
+  Preview: "import { ProjectBoardModel } from './project-board-model' export interface ProjectModel{   name: string   publicId: string   projectOwnerId: string   ..."
+- File: sprintplannerdashboard.client\src\app\features\dashboard\projects\models\sprint-model.ts
+  Symbols: [SprintModel]
+  Preview: "import { BacklogItemModel } from './backlog-item-model'; export interface SprintModel{   id: number;   name: string;   goal: string;   projectBoardId:..."
+- File: sprintplannerdashboard.client\src\app\features\dashboard\projects\models\task-model.ts
+  Symbols: [TaskModel]
+  Preview: "export interface TaskModel{   id: string;   title: string;   inProgress: boolean;   complete: boolean;   estimatedHoursForCompletion: number;   backlo..."
+- File: sprintplannerdashboard.client\src\app\features\dashboard\projects\models\update-backlog-item-model.ts
+  Preview: "export interface UpdateBacklogItemModel{   title: string;   description: string;   storyPoints: number;   status: string }"
+- File: sprintplannerdashboard.client\src\app\features\dashboard\projects\models\update-project-board-model.ts
+  Symbols: [UpdateProjectBoardModel]
+  Preview: " export interface UpdateProjectBoardModel {   name: string }"
+- File: sprintplannerdashboard.client\src\app\features\dashboard\projects\models\update-project-model.ts
+  Symbols: [UpdateProjectModel]
+  Preview: " export interface UpdateProjectModel{   name: string }"
+- File: sprintplannerdashboard.client\src\app\features\dashboard\projects\models\update-sprint-model.ts
+  Symbols: [UpdateSprintModel]
+  Preview: "export interface UpdateSprintModel{   name: string;   goal: string;   status: string;   startDate: Date;   endDate: Date; }"
+- File: sprintplannerdashboard.client\src\app\features\dashboard\projects\services\project.service.spec.ts
+  Preview: "import { TestBed } from '@angular/core/testing'; import { ProjectService } from './project.service'; describe('ProjectService', () => {  let service: ..."
+- File: sprintplannerdashboard.client\src\app\features\dashboard\projects\services\project.service.ts
+  Preview: "import { HttpClient, httpResource } from '@angular/common/http'; import { computed, inject, Service, signal } from '@angular/core'; import { ProjectMo..."
+- File: sprintplannerdashboard.client\src\app\features\user\login\models\login-form-model.ts
+  Symbols: [LoginFormModel]
+  Preview: "export interface LoginFormModel {   email: string;   password: string; }"
+- File: sprintplannerdashboard.client\src\app\features\user\login\models\token-model.ts
+  Symbols: [TokenModel]
+  Preview: "export interface TokenModel{   accessToken: string;   refreshToken: string;   refreshTokenExpiryTime: string; }"
+- File: sprintplannerdashboard.client\src\app\features\user\register\models\register-form-model.ts
+  Symbols: [RegisterFormModel]
+  Preview: "export interface RegisterFormModel{   email: string;   password: string;   verifyPassword: string; }"
+- File: sprintplannerdashboard.client\src\app\features\dashboard\projects\components\project-card\project-card.component.spec.ts
+  Preview: "import { ComponentFixture, TestBed } from '@angular/core/testing'; import { ProjectCardComponent } from './project-card.component'; describe('ProjectC..."
+- File: sprintplannerdashboard.client\src\app\features\dashboard\projects\components\project-card\project-card.component.ts
+  Preview: "import { Component, input } from '@angular/core'; import { required } from '@angular/forms/signals'; import { ProjectModel } from '../../models/projec..."
+- File: sprintplannerdashboard.client\src\app\features\dashboard\projects\pages\backlog-item-create\backlog-item-create.component.spec.ts
+  Preview: "import { ComponentFixture, TestBed } from '@angular/core/testing'; import { BacklogItemCreateComponent } from './backlog-item-create.component'; descr..."
+- File: sprintplannerdashboard.client\src\app\features\dashboard\projects\pages\backlog-item-create\backlog-item-create.component.ts
+  Preview: "import { Component, inject, input, signal } from '@angular/core'; import { form, FormField, min, required } from '@angular/forms/signals'; import { Pr..."
+- File: sprintplannerdashboard.client\src\app\features\dashboard\projects\pages\backlog-item-details\backlog-item-details.component.spec.ts
+  Preview: "import { ComponentFixture, TestBed } from '@angular/core/testing'; import { BacklogItemDetailsComponent } from './backlog-item-details.component'; des..."
+- File: sprintplannerdashboard.client\src\app\features\dashboard\projects\pages\backlog-item-details\backlog-item-details.component.ts
+  Preview: "import { Component, inject, input, OnInit } from '@angular/core'; import { BacklogItemCardComponent } from './components/backlog-item-card/backlog-ite..."
+- File: sprintplannerdashboard.client\src\app\features\dashboard\projects\pages\backlog-item-modify\backlog-item-modify.component.spec.ts
+  Preview: "import { ComponentFixture, TestBed } from '@angular/core/testing'; import { BacklogItemModifyComponent } from './backlog-item-modify.component'; descr..."
+- File: sprintplannerdashboard.client\src\app\features\dashboard\projects\pages\backlog-item-modify\backlog-item-modify.component.ts
+  Preview: "import { Component, effect, inject, input, signal } from '@angular/core'; import { form, FormField, min, required } from '@angular/forms/signals'; imp..."
+- File: sprintplannerdashboard.client\src\app\features\dashboard\projects\pages\project-board-create\project-board-create.component.spec.ts
+  Preview: "import { ComponentFixture, TestBed } from '@angular/core/testing'; import { ProjectBoardCreateComponent } from './project-board-create.component'; des..."
+- File: sprintplannerdashboard.client\src\app\features\dashboard\projects\pages\project-board-create\project-board-create.component.ts
+  Preview: "import { Component, inject, signal } from '@angular/core'; import { ProjectService } from '../../services/project.service'; import { CreateProjectBoar..."
+- File: sprintplannerdashboard.client\src\app\features\dashboard\projects\pages\project-board-detail\project-board-detail.component.spec.ts
+  Preview: "import { ComponentFixture, TestBed } from '@angular/core/testing'; import { ProjectBoardDetailComponent } from './project-board-detail.component'; des..."
+- File: sprintplannerdashboard.client\src\app\features\dashboard\projects\pages\project-board-detail\project-board-detail.component.ts
+  Preview: "import { Component, computed, effect, inject, input, OnInit, signal } from '@angular/core'; import { ProjectBoardModel } from '../../models/project-bo..."
+- File: sprintplannerdashboard.client\src\app\features\dashboard\projects\pages\project-board-modify\project-board-modify.component.spec.ts
+  Preview: "import { ComponentFixture, TestBed } from '@angular/core/testing'; import { ProjectBoardModifyComponent } from './project-board-modify.component'; des..."
+- File: sprintplannerdashboard.client\src\app\features\dashboard\projects\pages\project-board-modify\project-board-modify.component.ts
+  Preview: "import { Component, inject, input, signal } from '@angular/core'; import { ActivatedRoute, Router } from '@angular/router'; import { ProjectService } ..."
+- File: sprintplannerdashboard.client\src\app\features\dashboard\projects\pages\project-create\project-create.component.spec.ts
+  Preview: "import { ComponentFixture, TestBed } from '@angular/core/testing'; import { ProjectCreateComponent } from './project-create.component'; describe('Proj..."
+- File: sprintplannerdashboard.client\src\app\features\dashboard\projects\pages\project-create\project-create.component.ts
+  Symbols: [ProjectCreateCompo]
+  Preview: "import { Component, inject, signal } from '@angular/core'; import { form, required, FormField } from '@angular/forms/signals'; import { CreateProjectM..."
+- File: sprintplannerdashboard.client\src\app\features\dashboard\projects\pages\project-detail\project-detail.component.spec.ts
+  Preview: "import { ComponentFixture, TestBed } from '@angular/core/testing'; import { ProjectDetailComponent } from './project-detail.component'; describe('Proj..."
+- File: sprintplannerdashboard.client\src\app\features\dashboard\projects\pages\project-detail\project-detail.component.ts
+  Preview: "import { Component, inject, input, Input, OnInit, signal } from '@angular/core'; import { ProjectModel } from '../../models/project-model'; import { P..."
+- File: sprintplannerdashboard.client\src\app\features\dashboard\projects\pages\project-list\project-list.component.spec.ts
+  Preview: "import { ComponentFixture, TestBed } from '@angular/core/testing'; import { ProjectListComponent } from './project-list.component'; describe('ProjectL..."
+- File: sprintplannerdashboard.client\src\app\features\dashboard\projects\pages\project-list\project-list.component.ts
+  Preview: "import { Component, computed, effect, inject, input, OnInit, Signal, signal } from '@angular/core'; import { ProjectCardComponent } from '../../compon..."
+- File: sprintplannerdashboard.client\src\app\features\dashboard\projects\pages\project-modify\project-modify.componet.spec.ts
+  Preview: "import { ComponentFixture, TestBed } from '@angular/core/testing'; import { ProjectModifyComponet } from './project-modify.componet'; describe('Projec..."
+- File: sprintplannerdashboard.client\src\app\features\dashboard\projects\pages\project-modify\project-modify.componet.ts
+  Preview: "import { Component, inject, input, OnInit, signal } from '@angular/core'; import { Router, RouterLink } from '@angular/router'; import { UpdateProject..."
+- File: sprintplannerdashboard.client\src\app\features\dashboard\projects\pages\sprint-create\sprint-create.component.spec.ts
+  Preview: "import { ComponentFixture, TestBed } from '@angular/core/testing'; import { SprintCreateComponent } from './sprint-create.component'; describe('Sprint..."
+- File: sprintplannerdashboard.client\src\app\features\dashboard\projects\pages\sprint-create\sprint-create.component.ts
+  Symbols: [SprintCreateComponent]
+  Preview: "import { Component, inject, input, signal } from '@angular/core'; import { form, FormField, required } from '@angular/forms/signals'; import { Project..."
+- File: sprintplannerdashboard.client\src\app\features\dashboard\projects\pages\sprint-modify\sprint-modify.component.spec.ts
+  Preview: "import { ComponentFixture, TestBed } from '@angular/core/testing'; import { SprintModifyComponent } from './sprint-modify.component'; describe('Sprint..."
+- File: sprintplannerdashboard.client\src\app\features\dashboard\projects\pages\sprint-modify\sprint-modify.component.ts
+  Preview: "import { Component, effect, inject, input, signal } from '@angular/core'; import { ProjectService } from '../../services/project.service'; import { Ac..."
+- File: sprintplannerdashboard.client\src\app\features\dashboard\projects\pages\task-create\task-create.component.spec.ts
+  Preview: "import { ComponentFixture, TestBed } from '@angular/core/testing'; import { TaskCreateComponent } from './task-create.component'; describe('TaskCreate..."
+- File: sprintplannerdashboard.client\src\app\features\dashboard\projects\pages\task-create\task-create.component.ts
+  Preview: "import { Component } from '@angular/core'; @Component({  selector: 'quicksprint-task-create',  standalone: false,  styleUrl: './task-create.component...."
+- File: sprintplannerdashboard.client\src\app\features\dashboard\projects\pages\backlog-item-details\components\backlog-item-card\backlog-item-card.component.spec.ts
+  Preview: "import { ComponentFixture, TestBed } from '@angular/core/testing'; import { BacklogItemCardComponent } from './backlog-item-card.component'; describe(..."
+- File: sprintplannerdashboard.client\src\app\features\dashboard\projects\pages\backlog-item-details\components\backlog-item-card\backlog-item-card.component.ts
+  Preview: "import { Component, computed, effect, inject, input, OnInit, output, signal } from '@angular/core'; import { ProjectService } from '../../../../servic..."

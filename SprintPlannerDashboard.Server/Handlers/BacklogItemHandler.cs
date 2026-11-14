@@ -42,10 +42,35 @@ namespace SprintPlannerDashboard.Server.Handlers
 
             try
             {
-                BacklogItem backlogItem = BacklogItemMapper.ToEntity(createBacklogItemDto);
+                var backlogItem = BacklogItemMapper.ToEntity(createBacklogItemDto);
+                if(backlogItem is null)
+                    return TypedResults.BadRequest("backlogItem is null");
                 backlogItem.SprintId = selectedSprint.Id;
+                backlogItem.ProjectBoardId = selectedSprint.ProjectBoardId;
             
                 await backlogItemRepository.AddAsync(backlogItem);
+
+                if (selectedSprint.BacklogItems.Count > 0)
+                {
+                    selectedSprint.CapacityStoryPoints = +selectedSprint.BacklogItems.Sum(bi => bi.StoryPoints);
+                    selectedSprint.CommittedStoryPoints = +selectedSprint.BacklogItems.Sum(bi =>
+                    {
+                        if (bi.Status == "Committed")
+                            return bi.StoryPoints;
+
+                        return 0;
+                    });
+                    selectedSprint.CompletedStoryPoints = selectedSprint.BacklogItems.Sum(bi =>
+                    {
+                        if (bi.Status == "Complete")
+                            return bi.StoryPoints;
+
+                        return 0;
+                    });
+
+                }
+
+                await sprintRepository.UpdateAsync(selectedSprint);
                 return TypedResults.Created();
             }
             catch (Exception ex)
@@ -75,12 +100,19 @@ namespace SprintPlannerDashboard.Server.Handlers
            
         }
 
-        public static async Task<IResult> UpdateBacklogItemAsync([FromRoute] string backlogItemPublicId, [FromBody] UpdateBacklogItemDto updateBacklogItemDto, [FromServices] BacklogItemRepository backlogItemRepository)
+        public static async Task<IResult> UpdateBacklogItemAsync([FromRoute] string backlogItemPublicId,
+            [FromBody] UpdateBacklogItemDto updateBacklogItemDto,
+            [FromServices] BacklogItemRepository backlogItemRepository,
+            [FromServices] SprintRepository sprintRepository)
         {
             var backlogItem = await backlogItemRepository.GetByPublicIdAsync(backlogItemPublicId);
+            var selectedSprint = await sprintRepository.GetByPublicIdAsync(backlogItem.Sprint.PublicId);
 
             if (backlogItem is null)
                 return TypedResults.BadRequest("backlogitem is null");
+            if (selectedSprint is null)
+                return TypedResults.BadRequest("sprint is null");
+
 
             try
             {
@@ -88,9 +120,32 @@ namespace SprintPlannerDashboard.Server.Handlers
                 backlogItem.Title = updateBacklogItemDto.Title;
                 backlogItem.Description = updateBacklogItemDto.Description;
                 backlogItem.StoryPoints = updateBacklogItemDto.StoryPoints;
+                backlogItem.Status = updateBacklogItemDto.Status;
                 // Add mapping for any other fields updated via DTO...
 
                 await backlogItemRepository.UpdateAsync(backlogItem);
+
+                if (selectedSprint.BacklogItems.Count > 0)
+                {
+                    selectedSprint.CapacityStoryPoints = +selectedSprint.BacklogItems.Sum(bi => bi.StoryPoints);
+                    selectedSprint.CommittedStoryPoints = +selectedSprint.BacklogItems.Sum(bi =>
+                    {
+                        if (bi.Status == "Committed")
+                            return bi.StoryPoints;
+
+                        return 0;
+                    });
+                    selectedSprint.CompletedStoryPoints = selectedSprint.BacklogItems.Sum(bi =>
+                    {
+                        if (bi.Status == "Complete")
+                            return bi.StoryPoints;
+
+                        return 0;
+                    });
+
+                }
+
+                await sprintRepository.UpdateAsync(selectedSprint);
                 return TypedResults.Ok();
             }
             catch (Exception ex)
@@ -102,15 +157,50 @@ namespace SprintPlannerDashboard.Server.Handlers
         }
 
         // Equivalent to DeleteSprintProject in SprintHandler.cs
-        public static async Task<IResult> DeleteBacklogItemAsync([FromRoute] string backlogItemPublicId, [FromServices]BacklogItemRepository backlogItemRepository)
+        public static async Task<IResult> DeleteBacklogItemAsync(
+            [FromRoute] string backlogItemPublicId,
+            [FromServices] BacklogItemRepository backlogItemRepository,
+            [FromServices] SprintRepository sprintRepository)
         {
             var backlogItem = await backlogItemRepository.GetByPublicIdAsync(backlogItemPublicId);
+            var selectedSprint = await sprintRepository.GetByPublicIdAsync(backlogItem.Sprint.PublicId);
 
             if (backlogItem is null)
                 return TypedResults.BadRequest("backlogitem is null");
 
-            backlogItemRepository.Delete(backlogItem);
-            return TypedResults.NoContent();
+            try
+            {
+
+                backlogItemRepository.Delete(backlogItem);
+
+                if (selectedSprint.BacklogItems.Count > 0)
+                {
+                    selectedSprint.CapacityStoryPoints = +selectedSprint.BacklogItems.Sum(bi => bi.StoryPoints);
+                    selectedSprint.CommittedStoryPoints = +selectedSprint.BacklogItems.Sum(bi =>
+                    {
+                        if (bi.Status == "Committed")
+                            return bi.StoryPoints;
+
+                        return 0;
+                    });
+                    selectedSprint.CompletedStoryPoints = selectedSprint.BacklogItems.Sum(bi =>
+                    {
+                        if (bi.Status == "Complete")
+                            return bi.StoryPoints;
+
+                        return 0;
+                    });
+
+                }
+
+                await sprintRepository.UpdateAsync(selectedSprint);
+
+                return TypedResults.NoContent();
+            }
+            catch (Exception ex)
+            {
+                return TypedResults.Problem("An unexpected database error has occured.", ex.Message);
+            }
 
         }
 

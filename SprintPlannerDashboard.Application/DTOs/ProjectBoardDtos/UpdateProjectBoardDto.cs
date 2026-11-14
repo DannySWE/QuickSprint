@@ -6,7 +6,7 @@ using System.Text;
 
 namespace SprintPlannerDashboard.Application.DTOs.ProjectBoardDtos
 {
-    public record UpdateProjectBoardDto(string Name, List<string> Columns, ICollection<SprintDto> SprintDtos):BaseDto
+    public record UpdateProjectBoardDto(string Name):BaseDto
     {
         
     }

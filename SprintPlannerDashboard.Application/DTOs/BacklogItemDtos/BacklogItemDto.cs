@@ -6,7 +6,7 @@ using System.Text;
 
 namespace SprintPlannerDashboard.Application.DTOs.BacklogItemDtos
 {
-    public record BacklogItemDto(string PublicId, string Title, string Description, int StoryPoints, int SprintId, ICollection<ProjectTaskDto> Tasks) : BaseDto
+    public record BacklogItemDto(string PublicId, int CompletionPercentage, string Status, string Title, string Description, int StoryPoints, int? SprintId, int ProjectBoardId,ICollection<ProjectTaskDto> Tasks) : BaseDto
     {
        
     }

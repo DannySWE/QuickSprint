@@ -1,0 +1,143 @@
+@if (!selectedSprint.isLoading() && selectedSprint.hasValue()) {
+  <div class="form-container">
+    <!-- Form Header -->
+    <div class="form-header">
+      <h2 class="form-title">Modify Sprint</h2>
+      <p class="form-subtitle">Fill out this form to modify your sprint.</p>
+    </div>
+
+    <!-- Form Body -->
+    <form (submit)="onSubmit($event)" novalidate>
+      <!-- Sprint Name Field -->
+      <div class="form-group" [class.has-error]="modifySprintForm.name().invalid() && modifySprintForm.name().touched()">
+        <label for="projectName" class="form-label">Sprint Name</label>
+        <div class="input-wrapper">
+          <input 
+            type="text"
+            id="projectName" 
+            class="form-control" 
+            placeholder="Sprint Name"
+            [formField]="modifySprintForm.name"
+            autocomplete="off"
+          >
+        </div>
+        
+        <!-- Reactive Modern Error Message -->
+        @if (modifySprintForm.name().invalid() && modifySprintForm.name().touched()) {
+          <div class="error-message">
+            <svg class="error-icon" xmlns="http://w3.org" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm-1-11v6h2v-6h-2zm0-4v2h2V7h-2z"/>
+            </svg>
+            <span>{{ modifySprintForm.name().errors().map(f => f.message).join(', ') }}</span>
+          </div>
+        }
+      </div>
+      
+      <!-- Sprint Goal Field -->
+      <div class="form-group" [class.has-error]="modifySprintForm.goal().invalid() && modifySprintForm.goal().touched()">
+        <label for="sprintGoal" class="form-label">Sprint Goal</label>
+        <div class="input-wrapper">
+          <input 
+            type="text"
+            id="sprintGoal" 
+            class="form-control" 
+            placeholder="e.g., Launch new authentication flow"
+            [formField]="modifySprintForm.goal"
+            autocomplete="off"
+          >
+        </div>
+        @if (modifySprintForm.goal().invalid() && modifySprintForm.goal().touched()) {
+          <div class="error-message">
+            <svg class="error-icon" xmlns="http://w3.org" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm-1-11v6h2v-6h-2zm0-4v2h2V7h-2z"/>
+            </svg>
+            <span>{{ modifySprintForm.goal().errors().map(f => f.message).join(', ') }}</span>
+          </div>
+        }
+      </div>
+
+      <!-- Sprint Status Field -->
+      <div class="form-group" [class.has-error]="modifySprintForm.status().invalid() && modifySprintForm.status().touched()">
+        <label for="sprintStatus" class="form-label">Status</label>
+        <div class="input-wrapper">
+          <select 
+            id="sprintStatus" 
+            class="form-control" 
+            [formField]="modifySprintForm.status"
+          >
+            <option value="" disabled>Select status</option>
+            <option value="Future">Future</option>
+            <option value="InProgress">In Progress</option>
+            <option value="Complete">Complete</option>
+          </select>
+        </div>
+        @if (modifySprintForm.status().invalid() && modifySprintForm.status().touched()) {
+          <div class="error-message">
+            <svg class="error-icon" xmlns="http://w3.org" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm-1-11v6h2v-6h-2zm0-4v2h2V7h-2z"/>
+            </svg>
+            <span>{{ modifySprintForm.status().errors().map(f => f.message).join(', ') }}</span>
+          </div>
+        }
+      </div>
+
+      <!-- Start Date Field -->
+      <div class="form-group" [class.has-error]="modifySprintForm.startDate().invalid() && modifySprintForm.startDate().touched()">
+        <label for="startDate" class="form-label">Start Date</label>
+        <div class="input-wrapper">
+          <input 
+            type="date"
+            id="startDate" 
+            class="form-control" 
+            [formField]="modifySprintForm.startDate"
+            autocomplete="off"
+          >
+        </div>
+        @if (modifySprintForm.startDate().invalid() && modifySprintForm.startDate().touched()) {
+          <div class="error-message">
+            <svg class="error-icon" xmlns="http://w3.org" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm-1-11v6h2v-6h-2zm0-4v2h2V7h-2z"/>
+            </svg>
+            <span>{{ modifySprintForm.startDate().errors().map(f => f.message).join(', ') }}</span>
+          </div>
+        }
+      </div>
+
+      <!-- End Date Field -->
+      <div class="form-group" [class.has-error]="modifySprintForm.endDate().invalid() && modifySprintForm.endDate().touched()">
+        <label for="endDate" class="form-label">End Date</label>
+        <div class="input-wrapper">
+          <input 
+            type="date"
+            id="endDate" 
+            class="form-control" 
+            [formField]="modifySprintForm.endDate"
+            autocomplete="off"
+          >
+        </div>
+        @if (modifySprintForm.endDate().invalid() && modifySprintForm.endDate().touched()) {
+          <div class="error-message">
+            <svg class="error-icon" xmlns="http://w3.org" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm-1-11v6h2v-6h-2zm0-4v2h2V7h-2z"/>
+            </svg>
+            <span>{{ modifySprintForm.endDate().errors().map(f => f.message).join(', ') }}</span>
+          </div>
+        }
+      </div>
+
+      <!-- Form Actions -->
+      <div class="form-actions">
+        <button type="button" class="btn btn-secondary">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Sprint</button>
+      </div>
+    </form>
+  </div>
+} @else if (selectedSprint.isLoading()) {
+  <div class="form-container">
+    <p>Loading sprint details...</p>
+  </div>
+} @else if (selectedSprint.error()) {
+  <div class="form-container">
+    <p>Failed to load sprint details. Please try again.</p>
+  </div>
+}

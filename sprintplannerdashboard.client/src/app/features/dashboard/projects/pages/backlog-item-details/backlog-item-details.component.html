@@ -1,0 +1,54 @@
+<div class="backlog-item-details-container">
+    <main class="main-content">
+        <!-- New container to group the two components we want to match width on -->
+        <div class="main-content-content"> 
+            <!-- Goal Section -->
+            <div class="sprint-overview-card">
+                <h2>Sprint Overview</h2>
+                
+                @if (projectService.selectedSprintResource.value()) {
+                    <!-- Goal Section -->
+                    <div class="sprint-goal-section">
+                        <strong>Sprint Goal:</strong>
+                        <p class="goal-description">{{ projectService.selectedSprintResource.value()?.goal || 'N/A' }}</p>
+                    </div>
+
+                    <!-- Details Grid -->
+                    <div class="sprint-details-grid">
+                        <div class="detail-card">
+                            <strong>Sprint Name:</strong> <span class="detail-value">{{ projectService.selectedSprintResource.value()?.name || 'N/A' }}</span>
+                        </div>
+                        <div class="detail-card">
+                            <strong>Dates:</strong> <span class="detail-value">{{ projectService.selectedSprintResource.value()?.startDate | date:'MMM d, y' }} - {{ projectService.selectedSprintResource.value()?.endDate | date:'MMM d, y' }}</span>
+                        </div>
+                        <div class="detail-card">
+                            <strong>Capacity:</strong> <span class="detail-value">{{ projectService.selectedSprintResource.value()?.capacityStoryPoints || 0 }} SP</span>
+                        </div>
+                        <div class="detail-card">
+                            <strong>Committed:</strong> <span class="detail-value">{{ projectService.selectedSprintResource.value()?.committedStoryPoints || 0 }} SP</span>
+                        </div>
+                        <div class="detail-card">
+                            <strong>Completed:</strong> <span class="detail-value">{{ projectService.selectedSprintResource.value()?.completedStoryPoints || 0 }} SP</span>
+                        </div>
+                    </div>
+                } @else {
+                    <!-- No Sprint Selected Message -->
+                    <div class="no-sprint-selected">
+                        <p>No active or selected sprint details available for overview.</p>
+                    </div>
+                }
+            </div>
+
+            
+        </div>
+        <!-- Backlog Item Card now sits right next to the overview card in the flex context -->
+        <quicksprint-backlog-item-card
+        [backlogItemPublicId]="backlogItemPublicId()"
+        (deleteBacklogItemBtnClicked)="handleDeleteBacklogItem()"
+        (modifyBacklogItemBtnClicked)="handleModifyBacklogItem()"
+        (createTaskBtnClicked)="handleCreateTaskBtnClick()"
+        (modifyTaskBtnClicked)="handleModifyTaskBtnClick()"
+        (deleteTaskBtnClicked)="handleDeleteTaskBtnClick()"
+        ></quicksprint-backlog-item-card>
+    </main>
+</div>

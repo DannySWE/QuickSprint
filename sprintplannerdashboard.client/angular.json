@@ -21,7 +21,7 @@
       },
       "root": "",
       "sourceRoot": "src",
-      "prefix": "app",
+      "prefix": "quicksprint",
       "architect": {
         "build": {
           "builder": "@angular/build:application",

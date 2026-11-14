@@ -22,6 +22,8 @@ namespace SprintPlannerDashboard.Application.Mappers
 
             return new ProjectDto(
                         Name: project.Name,
+                        PublicId: project.PublicId,
+                        projectOwnerId: project.ProjectOwnerId,
                         Boards: project.Boards.Select(b => ProjectBoardMapper.ToDto(b)).ToList()!
                     );
         }

@@ -13,7 +13,9 @@ namespace SprintPlannerDashboard.Server.Handlers
 {
     public static class SprintProjectHandler
     {
-        public static async Task<IResult> GetAllProjectAsync([FromServices] SprintProjectRepository sprintProjectRepository, ClaimsPrincipal claimsPrincipal)
+        public static async Task<IResult> GetAllProjectAsync(
+            [FromServices] SprintProjectRepository sprintProjectRepository,
+            ClaimsPrincipal claimsPrincipal)
         {
             var userId = claimsPrincipal.Claims.First(c => c.Type == "UserID").Value;
 
@@ -33,9 +35,13 @@ namespace SprintPlannerDashboard.Server.Handlers
                 
             }
         }
-        public static async Task<IResult> CreateSprintProjectAsync([FromBody]CreateProjectDto createProjectDto, SprintProjectRepository sprintProjectRepo, [FromServices] ClaimsPrincipal claimsPrincipal)
+        public static async Task<IResult> CreateSprintProjectAsync(
+            [FromBody]CreateProjectDto createProjectDto,
+            SprintProjectRepository sprintProjectRepo,
+            ClaimsPrincipal claimsPrincipal)
         {
             var userId = claimsPrincipal.Claims.First(c => c.Type == "UserID").Value;
+            var userName = claimsPrincipal.Claims.First(c => c.Type == "UserName").Value;
 
             if (createProjectDto is null || string.IsNullOrEmpty(userId))
                 return TypedResults.BadRequest("reateProjectDto or UserId claim is null or empty.");

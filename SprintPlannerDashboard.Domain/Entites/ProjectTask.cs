@@ -17,8 +17,6 @@ namespace PrintPlannerDashboard.Domain.Entites
         public bool Complete { get; set; } = false;
         [Column(TypeName = "decimal(18, 4)")]
         public decimal EstimatedHoursForCompletion { get; set; }
-        public int CompletionPercentage { get; set; }
-
         public int BacklogItemId { get; set; }
     }
 }

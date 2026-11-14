@@ -1,0 +1,59 @@
+<div class="container" id="container">
+	<div class="form-container sign-in-container">
+		<form (submit)="loginUser($event)">
+			<h1 class="main-font-color">Sign in</h1>
+			<div class="social-container">
+				<a href="#" class="social"><i class="fab fa-facebook-f"></i></a>
+				<a href="#" class="social"><i class="fab fa-google-plus-g"></i></a>
+				<a href="#" class="social"><i class="fab fa-linkedin-in"></i></a>
+			</div>
+			<span class="main-font-color">or use your account</span>
+			<input type="email" placeholder="Email" [formField]="loginForm.email" />
+           
+			<input type="password" placeholder="Password" [formField]="loginForm.password" />
+			<a href="#">Forgot your password?</a>
+			<button type="submit">Sign In</button>
+            <div class="error-list-container">
+                @if(loginForm.email().touched() && loginForm.email().invalid())
+                {
+                    <ul class="error-list">
+                    @for (error of loginForm.email().errors(); track error.kind) 
+                    {
+                        <li class="error">
+                            {{error.message}}
+                        </li>
+                    }
+                    </ul>
+                }
+                @if(loginForm.password().touched() && loginForm.password().invalid())
+                {
+                    <ul class="error-list">
+                    @for (error of loginForm.password().errors(); track error.kind) 
+                    {
+                        <li class="error">
+                            {{error.message}}
+                        </li>
+                    }
+                    </ul>
+                }
+                @if(serverLoginError() != '')
+                {
+                    <p class="error">{{serverLoginError()}}</p>
+                }
+            </div>
+            
+            
+		</form>
+        
+	</div>
+	<div class="overlay-container">
+		<div class="overlay">
+			<div class="overlay-panel overlay-right">
+				<h1>Don't have an account?</h1>
+				<p>Sign up and start creating sprints for you or your team!</p>
+				<button class="ghost" id="signUp" routerLink="/home/register">Sign Up</button>
+			</div>
+		</div>
+	</div>
+</div>
+

@@ -18,7 +18,7 @@ namespace SprintPlannerDashboard.Application.Mappers
         public static SprintDto ToDto(Sprint sprint)
         {
             // Mapping based on the available properties in PostSprintDto.
-            var dto = new SprintDto(Name: sprint.Name, Goal: sprint.Goal, BacklogItems: sprint.BacklogItems.Select(p => BacklogItemMapper.ToDto(p)).ToList(), Status: sprint.Status, PublicId: sprint.PublicId, StartDate: sprint.StartDate, EndDate: sprint.EndDate, CapacityStoryPoints: sprint.CapacityStoryPoints, CommittedStoryPoints: sprint.CommittedStoryPoints, CompletedStoryPoints: sprint.CompletedStoryPoints, CreatedAt: sprint.CreatedAt, UpdatedAt: sprint.UpdatedAt, ProjectBoardId: sprint.ProjectBoardId);
+            var dto = new SprintDto(Id: sprint.Id, Name: sprint.Name, Goal: sprint.Goal, BacklogItems: sprint.BacklogItems.Select(p => BacklogItemMapper.ToDto(p)).ToList(), Status: sprint.Status, PublicId: sprint.PublicId, StartDate: sprint.StartDate, EndDate: sprint.EndDate, CapacityStoryPoints: sprint.CapacityStoryPoints, CommittedStoryPoints: sprint.CommittedStoryPoints, CompletedStoryPoints: sprint.CompletedStoryPoints, CreatedAt: sprint.CreatedAt, UpdatedAt: sprint.UpdatedAt, ProjectBoardId: sprint.ProjectBoardId);
 
             return dto;
         }
@@ -74,6 +74,9 @@ namespace SprintPlannerDashboard.Application.Mappers
             {
                 Name = createSprintDto.Name,
                 Goal = createSprintDto.Goal,
+                Status = createSprintDto.Status,
+                StartDate = createSprintDto.StartDate,
+                EndDate = createSprintDto.EndDate,
                 BacklogItems = new List<BacklogItem>()
             };
 

@@ -1,0 +1,110 @@
+/* --- Layout Structure --- */
+.backlog-item-details-container {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    /* Center the overall structure and limit max width */
+    max-width: 1400px; 
+    margin: 0 auto; /* Centers the container horizontally */
+}
+
+quicksprint-side-nav {
+    flex-shrink: 0; /* Prevents the nav from shrinking */
+}
+
+quicksprint-backlog-item-card {
+}
+
+.main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    flex-grow: 1; 
+    margin-left: auto; /* Pushes content right after the nav */
+}
+
+
+/* --- Sprint Overview Card Styling --- */
+.sprint-overview-card {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08); /* Softer, elevated shadow */
+    padding: 30px;
+}
+
+.sprint-overview-card h2 {
+    margin-top: 0;
+    color: #2c3e50; /* Darker blue/gray for headings */
+    border-bottom: 2px solid #ecf0f1; /* Light separator */
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+}
+
+/* Goal Section - Elevated and descriptive */
+.sprint-goal-section {
+    margin-bottom: 30px; /* Increased spacing */
+    padding: 20px;
+    background-color: #e6f7ff; /* Very light, professional blue */
+    border-radius: 8px;
+    border-left: 6px solid #007bff; /* Stronger primary border */
+}
+
+.sprint-goal-section strong {
+    display: block;
+    margin-bottom: 8px;
+    color: #0056b3;
+    font-size: 1.1em;
+}
+
+.goal-description {
+    margin: 0;
+    padding-left: 5px;
+    color: #333;
+    font-style: italic;
+    line-height: 1.5;
+}
+
+/* Details Grid */
+.sprint-details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+}
+
+.detail-card {
+    background-color: #f9f9f9;
+    padding: 18px;
+    border-radius: 8px;
+    border-left: 4px solid #007bff;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer; /* Indicates interactivity */
+}
+
+/* Hover Effect */
+.detail-card:hover {
+    transform: translateY(-3px); /* Lifts the card */
+    box-shadow: 0 10px 20px rgba(0, 123, 255, 0.2); /* Subtle blue lift shadow */
+    background-color: #f0f7ff;
+}
+
+.detail-card strong {
+    display: block;
+    font-size: 0.9em;
+    color: #6c757d; /* Muted color for labels */
+    margin-bottom: 5px;
+}
+
+.detail-value {
+    display: block;
+    font-weight: 600;
+    color: #333;
+    font-size: 1.05em;
+}
+
+.no-sprint-selected {
+    padding: 20px;
+    background-color: #fff3e0; /* Warmer background */
+    border: 1px solid #ffcc80;
+    color: #d84315; /* Orange text for warning */
+    border-radius: 8px;
+}

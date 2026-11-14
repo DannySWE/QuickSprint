@@ -7,4 +7,11 @@
     <!-- Folder where production build objects will be placed -->
     <BuildOutputFolder>$(MSBuildProjectDirectory)\dist\sprintplannerdashboard.client\browser\</BuildOutputFolder>
   </PropertyGroup>
+  <ItemGroup>
+    <Folder Include="src\app\core\auth\" />
+    <Folder Include="src\app\core\layout\" />
+    <Folder Include="src\app\core\services\" />
+    <Folder Include="src\app\features\" />
+    <Folder Include="src\app\shared\" />
+  </ItemGroup>
 </Project>

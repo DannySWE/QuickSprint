@@ -1,0 +1,141 @@
+<div class="backlogitem-task-board-container">
+    <!-- Handle Loading State -->
+    @if (selectedBacklogItemResource.isLoading()) {
+        <div class="loading-container">
+            <p>Loading backlog item and task board data...</p>
+        </div>
+    } 
+    <!-- Handle Error State -->
+    @else if (selectedBacklogItemResource.error()) {
+        <div class="error-container">
+            <p>Failed to load backlog item: {{ selectedBacklogItemResource.error() }}</p>
+        </div>
+    } 
+    <!-- Handle Successful Value Load -->
+    @else if (selectedBacklogItemResource.value(); as item) {
+        <!-- Backlog Task Board View -->
+        <!-- UPDATED OVERVIEW SECTION START -->
+        <div class="details-card card-shadow">
+            <div class="card-header-info">
+                <h4 class="overview-title">Backlog Item Details</h4>
+                 <!-- Action Buttons -->
+                 <p class="item-subtitle">Overview of required functionality.</p>
+                 <div class="action-buttons">
+                     <button class="btn btn-danger" (click)="onDeleteBacklogItemClick()">Delete Backlog Item</button>
+                     <button class="btn btn-primary" (click)="onModifyBacklogItemClick()">Modify Backlog Item</button>
+                 </div>
+            </div>
+
+            <div class="overview-grid detail-grid">
+                
+                <!-- Title Row -->
+                <div class="overview-item full-width">
+                    <span class="label">Title:</span>
+                    <!-- Simplified via alias -->
+                    <span class="overview-value">{{ item.title }}</span>
+                </div>
+
+                <!-- Story Points & Progress Row (Two items side-by-side) -->
+                <div class="overview-item">
+                    <span class="label">Story Points:</span>
+                    <span class="overview-value story-points">{{ item.storyPoints || 'N/A' }}</span>
+                </div>
+                <div class="overview-item">
+                    <span class="label">Progress:</span>
+                    <div class="progress-wrapper">
+                        <div class="progress-bar-outer">
+                            <div class="progress-bar" [style.width.%]="item.completionPercentage || 0"></div>
+                        </div>
+                        <span class="progress-text">{{ item.completionPercentage || 0 }}%</span>
+                    </div>
+                </div>
+                
+                <!-- Description Row (Full Width) -->
+                <div class="overview-item full-width">
+                    <span class="label">Description:</span>
+                    <p class="description-text">{{ item.description }}</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- UPDATED OVERVIEW SECTION END -->
+        <h3 style="margin-top: 40px;">Backlog Item Task Board</h3>
+
+        <div class="backlogitem-task-board">
+            <div class="action-buttons">
+                <button class="btn btn-create" (click)="onCreateTaskBtnClick()">Create Task</button>
+                <button class="btn btn-primary" (click)="onModifyTaskBtnClick()">Modify Task</button>
+                <button class="btn btn-danger" (click)="onDeleteTaskBtnClick()">Delete Task</button>
+                 </div>
+            <div class="task-columns">
+                <!-- Not Active Column -->
+                <div class="task-column">
+                    <h4>Not Active</h4>
+                    @for(task of getTasksForStatus('not_active'); track task.id; let i = $index) {
+                        <div class="task-card-small not-active" (click)="selectedTaskClick(task, i)" [class.selected]="i === selectedNotActiveTaskIndex">
+                            <div class="task-info">
+                                <strong>{{ task.title }}</strong><br>
+                                Estimated Time To Complete: {{ task.estimatedHoursForCompletion | number:'1.0' }} Hours
+                            </div>
+                        </div>
+                    }
+                    <!-- PLACEHOLDER FOR COLUMN ACTIONS -->
+                    <div class="column-actions">
+                        <button class="action-button commit-btn"
+                                (click)="handleCommit()"
+                                [disabled]="isCommitBtnDisabled">
+                            Commit Task
+                        </button>
+                    </div>
+                </div>
+
+                <!-- In Progress Column -->
+                <div class="task-column">
+                    <h4>In Progress</h4>
+                    @for(task of getTasksForStatus('in_progress'); track task.id; let i = $index) {
+                        <div class="task-card-small in-progress" (click)="selectedTaskClick(task, i)" [class.selected]="i === selectedInProgressTaskIndex">
+                            <div class="task-info">
+                                <strong>{{ task.title }}</strong><br>
+                                Estimated Time To Complete: {{ task.estimatedHoursForCompletion | number: '1.0' }} Hours
+                            </div>
+                        </div>
+                    }
+                    <!-- PLACEHOLDER FOR COLUMN ACTIONS -->
+                    <div class="column-actions">
+                        <button class="action-button finish-btn"
+                                (click)="handleFinish()"
+                                [disabled]="isFinishBtnDisabled">
+                            Finish Task
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Completed Column -->
+                <div class="task-column">
+                    <h4>Completed</h4>
+                    @for(task of getTasksForStatus('completed'); track task.id; let i = $index) {
+                        <div class="task-card-small completed" (click)="selectedTaskClick(task, i)" [class.selected]="i === selectedCompletedTaskIndex">
+                            <div class="task-info">
+                                <strong>{{ task.title }}</strong><br>
+                            </div>
+                        </div>
+                    }
+                    <!-- PLACEHOLDER FOR COLUMN ACTIONS -->
+                    <div class="column-actions">
+                        <button class="action-button revert-btn"
+                                (click)="handleRevert()"
+                                [disabled]="isRevertBtnDisabled">
+                            Revert Task
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    } 
+    <!-- Fallback Empty State -->
+    @else {
+        <div class="empty-container">
+            <p>No backlog item selected. Please select one to view its task board.</p>
+        </div>
+    }
+</div>

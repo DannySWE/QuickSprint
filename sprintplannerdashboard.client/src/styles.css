@@ -1,1 +1,18 @@
 /* You can add global styles to this file, and also import other style files */
+.default-bg{
+    background: #8E2DE2; 
+    background: -webkit-linear-gradient(to right, #4A00E0, #8E2DE2); 
+    background: linear-gradient(to right, #4A00E0, #8E2DE2); 
+
+}
+
+.default-font-color{
+    color:  whitesmoke;
+}
+
+.default-font-family{
+    font-family: "Slabo 13px", serif;
+    font-weight: 400;
+    font-style: normal;
+}
+

@@ -1,4 +1,4 @@
-﻿using SprintPlannerDashboard.Application.Enums;
+﻿using SprintPlannerDashboard.Domain.Enums;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -20,7 +20,7 @@ namespace PrintPlannerDashboard.Domain.Entites
         public string Goal { get; set; } = string.Empty;
 
         [Required]
-        public SprintStatus Status { get; set; } = SprintStatus.Future;
+        public string Status { get; set; } = nameof(SprintStatus.Future);
 
         public DateTime StartDate { get; set; }
 
@@ -38,6 +38,7 @@ namespace PrintPlannerDashboard.Domain.Entites
 
         // Foreign Key to the parent Project Board
         public int ProjectBoardId { get; set; }
+        public virtual ProjectBoard ProjectBoard { get; set; }
 
         // Navigation Property: One sprint contains many backlog items
         public virtual ICollection<BacklogItem> BacklogItems { get; set; } = new List<BacklogItem>();

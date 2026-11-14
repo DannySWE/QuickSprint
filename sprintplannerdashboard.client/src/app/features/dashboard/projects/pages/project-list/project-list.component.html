@@ -1,0 +1,24 @@
+<div class="project-list-header">
+    <button class="create-project-btn" routerLink="create">Create Project</button>
+</div>
+@if(projectResource.hasValue())
+{
+    <ul class="project-list-container">
+        @for (project of projects(); track project.publicId)
+        {
+            <li [routerLink]="['detail/', project.publicId]"  class="project-list-item">
+                <quicksprint-project-card [project]="project"></quicksprint-project-card>
+            </li>
+        }
+    </ul>
+}
+@else if(projectResource.isLoading()){
+    <div>
+        <h2>Projects are loading</h2>
+    </div>
+}
+@else{
+    <div>
+        <h2>No projects found.</h2>
+    </div>
+}

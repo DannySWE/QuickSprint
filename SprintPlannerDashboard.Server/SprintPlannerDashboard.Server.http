@@ -1,11 +1,11 @@
 @SprintPlannerDashboard.Server_HostAddress = http://localhost:5091
 @SprintPlannerDashboard.Server_HostAddress_https = https://localhost:7127
-@projectPublicId = PROJ-7549ccfe67ec453d8c9766f703c323f0
-@projectBoardPublicId = PROJBOARD-0168e2343f18463583aa03013cb847fc
-@sprintPublicId = SPR-90d40a2857954211a69331710bda8833
-@backlogItemPublicId = BACKLOG-3b425c0e7b394ea78e14887bc8523d1e
+@projectPublicId = PROJ-0593e5b98f0c4641aef070d2bd7ddd55
+@projectBoardPublicId = PROJBOARD-222f3cfcdbdf46bf9ec19fc9b4690283
+@sprintPublicId = SPR-b025a6fcbfd249b899203c522f6b0cc4
+@backlogItemPublicId = BACKLOG-8d673d43e57f41d892fb06432ded3ce6
 @projectTaskId = 9fca4143-e0c2-46ba-148a-08df1ee32252
-@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJVc2VySUQiOiJlMWQ0YTk2ZC1mMzRkLTRiNjQtOTRmMi0yNGJjNTFhMGY5NDIiLCJDb3VudHJ5IjoiQW1lcmljYSIsInJvbGUiOiJVc2VyIiwibmJmIjoxNzkwODA2MTM5LCJleHAiOjE3OTA4MDY3MzksImlhdCI6MTc5MDgwNjEzOSwiaXNzIjoiaHR0cHM6Ly9sb2NhbGhvc3Q6NzEyNyIsImF1ZCI6InNwcmludC1wbGFubmVyLWFwaSJ9.EUuYrvXrR7xypDN9Eb-G5isqYQ8Fo8Q17HUL3TExxGU
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJVc2VySUQiOiJlMDhlYjlkYi0yMmIwLTRiMWEtYjIxMi1mYjkzOGQzYjBkOTkiLCJVc2VyTmFtZSI6InRlc3RAdGVzdC5jb20iLCJyb2xlIjoiVXNlciIsIm5iZiI6MTc5NDM3MTIzMCwiZXhwIjoxNzk0MzcxODMwLCJpYXQiOjE3OTQzNzEyMzAsImlzcyI6Imh0dHBzOi8vbG9jYWxob3N0OjcxMjciLCJhdWQiOiJzcHJpbnQtcGxhbm5lci1hcGkifQ.fxFlYrJ5g3eStIBSR_Sp-mADiSnWiP6E7vnba4J_XGw
 
 ////////////////////////////////
 //                            //
@@ -38,7 +38,7 @@ PATCH {{SprintPlannerDashboard.Server_HostAddress_https}}/api/projects/{{project
 Authorization: Bearer {{token}}
 Content-Type: application/json
 {
-  "name":"updated project via patch",
+  "name":"updated project via patch"
 }
 
 ###
@@ -57,8 +57,7 @@ POST {{SprintPlannerDashboard.Server_HostAddress_https}}/api/projects/{{projectP
 Authorization: Bearer {{token}}
 Content-Type: application/json
 {
-  "name":"test project board",
-  "columns": [],
+  "name":"test project board"
 }
 ###
 //Get all project boards
@@ -71,7 +70,7 @@ GET {{SprintPlannerDashboard.Server_HostAddress_https}}/api/projects/{{projectPu
 Authorization: Bearer {{token}}
 Accept: application/json
 ###
-//Get project board
+//Get a project board
 GET {{SprintPlannerDashboard.Server_HostAddress_https}}/api/projectboards/{{projectBoardPublicId}}
 Authorization: Bearer {{token}}
 Accept: application/json
@@ -82,9 +81,13 @@ PATCH {{SprintPlannerDashboard.Server_HostAddress_https}}/api/projects/{{project
 Authorization: Bearer {{token}}
 Content-Type: application/json
 {
-  "name":"test project board update",
-  "columns": [],
+  "name":"test project board update"
 }
+###
+//Delete a project board
+DELETE {{SprintPlannerDashboard.Server_HostAddress_https}}/api/projectboards/{{projectBoardPublicId}}
+Authorization: Bearer {{token}}
+Accept: application/json
 ###
 ////////////////////////////////
 //                            //
@@ -99,12 +102,9 @@ Content-Type: application/json
 {
   "name":"test sprint",
   "goal":"to add authrization",
-  "status": 0,
+  "status": "Future",
   "startdate": "2026-09-25",
-  "enddate": "2026-10-25",
-  "capacitystorypoints": 10,
-  "committedstorypoints": 0,
-  "completedstorypoints": 0
+  "enddate": "2026-10-25"
 }
 ###
 //Get all sprints
@@ -126,10 +126,7 @@ Content-Type: application/json
   "goal":"to add authrization",
   "status": 0,
   "startdate": "2026-09-25",
-  "enddate": "2026-10-25",
-  "capacitystorypoints": 10,
-  "committedstorypoints": 0,
-  "completedstorypoints": 0
+  "enddate": "2026-10-25"
 }
 ###
 //Delete sprint
@@ -155,7 +152,8 @@ Content-Type: application/json
 {
   "title": "test backlog",
   "description": "test",
-  "storypoints": 4
+  "storypoints": 7,
+  "status": "InActive"
 }
 ###
 //Get all backlogs
@@ -175,7 +173,8 @@ Content-Type: application/json
 {
   "title": "test backlog update",
   "description": "test",
-  "storypoints": 4
+  "storypoints": 4,
+  "status": "InActive"
 }
 ###
 //Delete backlog
@@ -196,8 +195,7 @@ Content-Type: application/json
   "title": "test task",
   "inprogress": false,
   "complete": false,
-  "estimatedhoursforcompletion": 2.5,
-  "completionpercentage": 0
+  "estimatedhoursforcompletion": 2.5
 }
 ###
 //Get all tasks
@@ -219,7 +217,6 @@ Content-Type: application/json
   "inprogress": false,
   "complete": false,
   "estimatedhoursforcompletion": 2.5,
-  "completionpercentage": 0
 }
 ###
 //Delete task
@@ -237,7 +234,8 @@ POST {{SprintPlannerDashboard.Server_HostAddress_https}}/api/register
 Content-Type: application/json
 {
   "email": "test@test.com",
-  "password": "Password123$"
+  "password": "Password123$",
+  "verifypassword": "Password123$"
 }
 ###
 //Delete user
@@ -260,4 +258,13 @@ Content-Type: application/json
 GET {{SprintPlannerDashboard.Server_HostAddress_https}}/api/userprofile
 Authorization: Bearer {{token}}
 Accept: application/json
-
+###
+//Refresh token
+POST {{SprintPlannerDashboard.Server_HostAddress_https}}/api/refresh
+Authorization: Bearer {{token}}
+Content-Type: application/json
+{
+  "accesstoken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJVc2VySUQiOiJlMDhlYjlkYi0yMmIwLTRiMWEtYjIxMi1mYjkzOGQzYjBkOTkiLCJVc2VyTmFtZSI6InRlc3RAdGVzdC5jb20iLCJyb2xlIjoiVXNlciIsIm5iZiI6MTc5MTU4MTA2NCwiZXhwIjoxNzkxNTgxNjY0LCJpYXQiOjE3OTE1ODEwNjQsImlzcyI6Imh0dHBzOi8vbG9jYWxob3N0OjcxMjciLCJhdWQiOiJzcHJpbnQtcGxhbm5lci1hcGkifQ._To8o6aARV3LkPfcyOczqIfj96rgNZC6Gtj_diEcYcA",
+  "refreshtoken": "rOCD6YdRNF6APmAZem+oUDFTyefNdmNUr+jLF7nCfGp+uldUGbR84hVwhBlT8x9sCf/kO9RDzjKVHk+c9fjy2g==",
+  "refreshtokenexpirytime": "2026-10-16T21:24:24.988525Z"
+}

@@ -1,0 +1,137 @@
+<div class="form-container">
+  <!-- Form Header -->
+  <div class="form-header">
+    <h2 class="form-title">Create Sprint</h2>
+    <p class="form-subtitle">Fill out this form to create your sprint.</p>
+  </div>
+
+  <!-- Form Body -->
+  <form (submit)="onSubmit($event)" novalidate>
+    <!-- Sprint Name Field -->
+    <div class="form-group" [class.has-error]="createSprintForm.name().invalid() && createSprintForm.name().touched()">
+      <label for="projectName" class="form-label">Sprint Name</label>
+      <div class="input-wrapper">
+        <input 
+          type="text"
+          id="projectName" 
+          class="form-control" 
+          placeholder="Sprint Name"
+          [formField]="createSprintForm.name"
+          autocomplete="off"
+        >
+      </div>
+      
+      
+      <!-- Reactive Modern Error Message -->
+      @if (createSprintForm.name().invalid()) {
+        <div class="error-message">
+          <svg class="error-icon" xmlns="http://w3.org" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm-1-11v6h2v-6h-2zm0-4v2h2V7h-2z"/>
+          </svg>
+          <span>{{ createSprintForm.name().errors().map(f => f.message) }}</span>
+        </div>
+      }
+    </div>
+    
+     <!-- Sprint Goal Field -->
+    <div class="form-group" [class.has-error]="createSprintForm.goal().invalid() && createSprintForm.goal().touched()">
+      <label for="sprintGoal" class="form-label">Sprint Goal</label>
+      <div class="input-wrapper">
+        <input 
+          type="text"
+          id="sprintGoal" 
+          class="form-control" 
+          placeholder="e.g., Launch new authentication flow"
+          [formField]="createSprintForm.goal"
+          autocomplete="off"
+        >
+      </div>
+      @if (createSprintForm.goal().invalid()) {
+        <div class="error-message">
+          <svg class="error-icon" xmlns="http://w3.org" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm-1-11v6h2v-6h-2zm0-4v2h2V7h-2z"/>
+          </svg>
+          <span>{{ createSprintForm.goal().errors().map(f => f.message) }}</span>
+        </div>
+      }
+    </div>
+
+    <!-- Sprint Status Field -->
+    <div class="form-group" [class.has-error]="createSprintForm.status().invalid() && createSprintForm.status().touched()">
+      <label for="sprintStatus" class="form-label">Status</label>
+      <div class="input-wrapper">
+        <select 
+          id="sprintStatus" 
+          class="form-control" 
+          [formField]="createSprintForm.status"
+        >
+          <option value="" disabled>Select status</option>
+          <option value="Future">Future</option>
+          <option value="InProgress">In Progress</option>
+          <option value="Complete">Complete</option>
+        </select>
+      </div>
+      @if (createSprintForm.status().invalid()) {
+        <div class="error-message">
+          <svg class="error-icon" xmlns="http://w3.org" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm-1-11v6h2v-6h-2zm0-4v2h2V7h-2z"/>
+          </svg>
+          <span>{{ createSprintForm.status().errors().map(f => f.message) }}</span>
+        </div>
+      }
+    </div>
+
+    <!-- Start Date Field -->
+    <div class="form-group" [class.has-error]="createSprintForm.startDate().invalid() && createSprintForm.startDate().touched()">
+      <label for="startDate" class="form-label">Start Date</label>
+      <div class="input-wrapper">
+        <input 
+          type="date"
+          id="startDate" 
+          class="form-control" 
+          [formField]="createSprintForm.startDate"
+          autocomplete="off"
+        >
+      </div>
+      @if (createSprintForm.startDate().invalid()) {
+        <div class="error-message">
+          <svg class="error-icon" xmlns="http://w3.org" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm-1-11v6h2v-6h-2zm0-4v2h2V7h-2z"/>
+          </svg>
+          <span>{{ createSprintForm.startDate().errors().map(f => f.message) }}</span>
+        </div>
+      }
+    </div>
+
+    <!-- End Date Field -->
+    <div class="form-group" [class.has-error]="createSprintForm.endDate().invalid() && createSprintForm.endDate().touched()">
+      <label for="endDate" class="form-label">End Date</label>
+      <div class="input-wrapper">
+        <input 
+          type="date"
+          id="endDate" 
+          class="form-control" 
+          [formField]="createSprintForm.endDate"
+          autocomplete="off"
+        >
+      </div>
+      @if (createSprintForm.endDate().invalid()) {
+        <div class="error-message">
+          <svg class="error-icon" xmlns="http://w3.org" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm-1-11v6h2v-6h-2zm0-4v2h2V7h-2z"/>
+          </svg>
+          <span>{{ createSprintForm.endDate().errors().map(f => f.message) }}</span>
+        </div>
+      }
+    </div>
+
+
+    <!-- Form Actions -->
+    <div class="form-actions">
+       <button type="button" class="btn btn-secondary">Cancel</button>
+      <button type="submit" class="btn btn-primary">Create Sprint</button>
+    </div>
+  </form>
+</div>
+
+

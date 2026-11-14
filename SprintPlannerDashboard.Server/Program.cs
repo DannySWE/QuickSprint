@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using SprintPlannerDashboard.Application.Services;
 using SprintPlannerDashboard.Domain.Entites;
 using SprintPlannerDashboard.Domain.Interfaces;
 using SprintPlannerDashboard.Server.Data;
@@ -15,12 +16,15 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+//Adding the applications DbContexts
 builder.Services.AddDbContext<SprintPlannerDbContext>(option =>
 {
+    //sql server sprint database connection string via user secrets
     option.UseSqlServer(builder.Configuration["ConnectionStrings:SprintPlannerAppConnectionString"]);
 });
 builder.Services.AddDbContext<SprintPlannerUserDbContext>(options =>
 {
+    //sql server user database connection string via user secrets
     options.UseSqlServer(builder.Configuration["ConnectionStrings:SprintPlannerAppConnectionStringUsers"]);
 });
 
@@ -63,11 +67,6 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 
 builder.Services.AddAuthorization()
     .AddAuthorizationBuilder()
-        .AddPolicy("RequireUserFromAmerica", policy =>
-        {
-            policy.RequireAuthenticatedUser()
-            .RequireClaim("Country", "America");
-        })
         .AddPolicy("RequireAdmin", policy =>
         {
             policy.RequireAuthenticatedUser()
@@ -83,6 +82,7 @@ builder.Services.AddScoped<SprintProjectBoardRepository>();
 builder.Services.AddScoped<SprintRepository>();
 builder.Services.AddScoped<BacklogItemRepository>();
 builder.Services.AddScoped<ProjectTaskRepository>();
+builder.Services.AddScoped<TokenService>();
 
 var app = builder.Build();
 

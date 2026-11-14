@@ -1,0 +1,109 @@
+@if(selectedProjectBoardResource.hasValue()) {
+  <div class="sprint-board-container">
+    <h1>Project Board: {{selectedProjectBoardResource.value()?.name}}</h1>
+
+    <div class="project-actions">
+      <button class="action-btn delete-btn" (click)="onDeleteProjectBoardClick()">Delete Project Board</button>
+          <button class="action-btn modify-sprint-btn" (click)="onModifyProjectBoardClick()">Modify Project Board</button>
+    </div>
+
+    <!-- Flex wrapper that puts the list on the left and details on the right -->
+    <div class="sprint-main-content-wrapper">
+      
+      <!-- LEFT SIDE: Sprint List -->
+      <div class="sprint-list-container">
+        <h2>Available Sprints</h2>
+        
+       <div class="project-actions">
+                  <button class="action-btn create-sprint-btn" (click)="createSprint()">Create Sprint</button>
+                  <button class="action-btn modify-sprint-btn" (click)="openModifySprint()">Modify Sprint</button>
+              </div>
+              <div class="project-actions">
+                  <button class="action-btn delete-btn" (click)="onDeleteSprintClick()">Delete Sprint</button>
+              </div>
+
+
+        <div class="sprint-list">
+          @for(sprint of selectedProjectBoardResource.value()?.sprints; track sprint.publicId; let i = $index) {
+            <div class="sprint-card" (click)="selectSprintClick(sprint, i)" [class.selected]="i === selectedSprintIndex">
+              <h3>{{ sprint.name }}</h3>
+              <p><strong>Goal:</strong> {{ sprint.goal }}</p>
+              <p><strong>Dates:</strong> {{ sprint.startDate | date:'shortDate' }} - {{ sprint.endDate | date:'shortDate' }}</p>
+              <span class="sprint-status">{{ sprint.status }}</span>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- RIGHT SIDE: Sprint Details -->
+      <div class="sprint-detail-container">
+            @if(selectedSprintResource.hasValue())
+            {
+                <div class="detail-card">
+                    <h2 class="detail-title">{{ selectedSprintResource.value()?.name }}</h2>
+                    <p class="detail-goal"><strong>Goal:</strong> {{ selectedSprintResource.value()?.goal }}</p>
+
+                    <div class="detail-info-grid">
+                    <div class="info-box">
+                        <span class="label">Capacity</span>
+                        <span class="value">{{ selectedSprintResource.value()?.capacityStoryPoints }} SP</span>
+                    </div>
+                    </div>
+
+                    <div class="sprint-metrics">
+                    <div class="metric-box">
+                        <span class="metric-value">{{ selectedSprintResource.value()?.committedStoryPoints }}</span>
+                        <span class="metric-label">Committed</span>
+                    </div>
+                    <div class="metric-box">
+                        <span class="metric-value">{{ selectedSprintResource.value()?.completedStoryPoints }}</span>
+                        <span class="metric-label">Completed</span>
+                    </div>
+                    <div class="metric-box">
+                        <span class="metric-value">{{ selectedSprintResource.value()?.backlogItems.length }}</span>
+                        <span class="metric-label">Backlog Items</span>
+                    </div>
+                </div>
+
+                <h3 class="backlog-header">Backlog Items Overview</h3>
+                <div class="backlog-action-buttons">
+                <button class="create-backlog-item-btn" (click)="onCreateBacklogItemClick()">Create Backlog Item</button>
+                </div>
+
+                <ul class="backlog-list">
+              @for(backlogItem of selectedSprintBacklogItems(); track backlogItem.publicId; let i = $index) {
+                <li class="backlog-item" (click)="selectBacklogItemClick(backlogItem, i)" [class.selected]="i === selectedBacklogItemIndex" [routerLink]="['/dashboard/backlogitem', backlogItem.publicId]">
+                  <div class="backlog-item-content">
+                    <div>
+                      <h4>{{ backlogItem.title }}</h4>
+                      <p>Description: {{ backlogItem.description }}</p>
+                      <span class="priority">Status: {{backlogItem.status}}</span>
+                    </div>
+                    <span class="story-points">{{ backlogItem.storyPoints || 'N/A' }} SP</span>
+                  </div>
+                </li>
+              } 
+              @if(!selectedSprintBacklogItems() || selectedSprintBacklogItems()?.length === 0)
+                {
+                <li class="backlog-item">No backlog items defined for this sprint.</li>
+                }
+            </ul>
+          </div>
+            }
+            @else if(selectedSprintResource.isLoading())
+            {
+            <div class="detail-placeholder">
+                Sprint is loading.
+            </div>
+            }
+            @else
+            {
+            <div class="detail-placeholder">
+                Select a sprint from the left to view details.
+            </div>
+            }
+      </div>
+
+    </div>
+  </div>
+}

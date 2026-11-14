@@ -56,8 +56,7 @@ namespace SprintPlannerDashboard.Server.Handlers
                 ProjectBoard sprintProjectBoard = new ProjectBoard()
                 {
                     Name = createProjectBoardDto.Name,
-                    Columns = createProjectBoardDto.Columns,
-                    Project = selectedProject,
+                    ProjectId = selectedProject.Id,
                     Sprints = new List<Sprint>(),
                     ProductBacklog = new List<BacklogItem>(),
                 };
@@ -75,7 +74,8 @@ namespace SprintPlannerDashboard.Server.Handlers
 
         }
 
-        public static async Task<IResult> UpdateProjectBoardAsync([FromRoute] string projectPublicId, 
+        public static async Task<IResult> UpdateProjectBoardAsync(
+            [FromRoute] string projectPublicId, 
             [FromRoute]string projectBoardPublicId,
             [FromBody] UpdateProjectBoardDto updateProjectBoardDto, 
             [FromServices] SprintProjectBoardRepository sprintProjectBoardRepo, 
@@ -96,8 +96,8 @@ namespace SprintPlannerDashboard.Server.Handlers
             try
             {
                 selectedProjectBoard.Name = updateProjectBoardDto.Name;
-                selectedProjectBoard.Columns = updateProjectBoardDto.Columns;
-                selectedProjectBoard.Sprints = updateProjectBoardDto.SprintDtos?.Select(s => SprintMapper.ToEntity(s)).ToList()!;
+                //selectedProjectBoard.Columns = updateProjectBoardDto.Columns;
+                //selectedProjectBoard.Sprints = updateProjectBoardDto.SprintDtos?.Select(s => SprintMapper.ToEntity(s)).ToList()!;
 
                 await sprintProjectBoardRepo.UpdateAsync(selectedProjectBoard);
                 return TypedResults.Created();
@@ -135,6 +135,18 @@ namespace SprintPlannerDashboard.Server.Handlers
             }
 
           
+        }
+
+        public static IResult DeleteProjectBoard(
+            [FromRoute]string projectBoardPublicId,
+            [FromServices]SprintProjectBoardRepository projectBoardRepository)
+        {
+            var projectBoard = projectBoardRepository.GetByPublicId(projectBoardPublicId);
+            if (projectBoardPublicId is null)
+                return TypedResults.BadRequest("Project board not found.");
+
+            projectBoardRepository.Delete(projectBoard);
+            return TypedResults.Ok();
         }
     }
 }

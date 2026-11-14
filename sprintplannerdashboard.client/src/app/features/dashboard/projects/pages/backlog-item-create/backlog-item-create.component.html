@@ -1,0 +1,116 @@
+<div class="form-container">
+  <!-- Form Header -->
+  <div class="form-header">
+    <h2 class="form-title">Create Backlog Item</h2>
+    <p class="form-subtitle">Fill out this form to create your sprint.</p>
+  </div>
+
+  <!-- Form Body -->
+  <form (submit)="onSubmit($event)" novalidate>
+    <!-- Backlog Item Title Field -->
+    <div class="form-group" [class.has-error]="createBacklogItemForm.title().invalid() && createBacklogItemForm.title().touched()">
+      <label for="projectName" class="form-label">Backlog Item Title</label>
+      <div class="input-wrapper">
+        <input 
+          type="text"
+          id="projectName" 
+          class="form-control" 
+          placeholder="Backlog Item Title"
+          [formField]="createBacklogItemForm.title"
+          autocomplete="off"
+        >
+      </div>
+      
+      
+      <!-- Reactive Modern Error Message -->
+      @if (createBacklogItemForm.title().invalid()) {
+        <div class="error-message">
+          <svg class="error-icon" xmlns="http://w3.org" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm-1-11v6h2v-6h-2zm0-4v2h2V7h-2z"/>
+          </svg>
+          <span>{{ createBacklogItemForm.title().errors().map(f => f.message) }}</span>
+        </div>
+      }
+    </div>
+    
+     <!-- Backlog Item Description Field -->
+    <div class="form-group" [class.has-error]="createBacklogItemForm.description().invalid() && createBacklogItemForm.description().touched()">
+      <label for="sprintGoal" class="form-label">Backlog Item Description</label>
+      <div class="input-wrapper">
+        <input 
+          type="text"
+          id="sprintGoal" 
+          class="form-control" 
+          placeholder="e.g., Launch new authentication flow"
+          [formField]="createBacklogItemForm.description"
+          autocomplete="off"
+        >
+      </div>
+      @if (createBacklogItemForm.description().invalid()) {
+        <div class="error-message">
+          <svg class="error-icon" xmlns="http://w3.org" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm-1-11v6h2v-6h-2zm0-4v2h2V7h-2z"/>
+          </svg>
+          <span>{{ createBacklogItemForm.description().errors().map(f => f.message) }}</span>
+        </div>
+      }
+    </div>
+
+    <!-- Backlog Item Status Field -->
+    <div class="form-group" [class.has-error]="createBacklogItemForm.status().invalid() && createBacklogItemForm.status().touched()">
+      <label for="sprintStatus" class="form-label">Status</label>
+      <div class="input-wrapper">
+        <select 
+          id="sprintStatus" 
+          class="form-control" 
+          [formField]="createBacklogItemForm.status"
+        >
+          <option value="" disabled>Select status</option>
+          <option value="Available">Available</option>
+          <option value="Committed">Committed</option>
+          <option value="Complete">Complete</option>
+        </select>
+      </div>
+      @if (createBacklogItemForm.status().invalid()) {
+        <div class="error-message">
+          <svg class="error-icon" xmlns="http://w3.org" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm-1-11v6h2v-6h-2zm0-4v2h2V7h-2z"/>
+          </svg>
+          <span>{{ createBacklogItemForm.status().errors().map(f => f.message) }}</span>
+        </div>
+      }
+    </div>
+
+    <!-- Backlog Item Description Field -->
+    <div class="form-group" [class.has-error]="createBacklogItemForm.storyPoints().invalid() && createBacklogItemForm.storyPoints().touched()">
+      <label for="sprintGoal" class="form-label">Backlog Item Description</label>
+      <div class="input-wrapper">
+        <input 
+          type="number"
+          id="sprintGoal" 
+          class="form-control" 
+          placeholder="e.g., Launch new authentication flow"
+          [formField]="createBacklogItemForm.storyPoints"
+          autocomplete="off"
+        >
+      </div>
+      @if (createBacklogItemForm.storyPoints().invalid()) {
+        <div class="error-message">
+          <svg class="error-icon" xmlns="http://w3.org" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm-1-11v6h2v-6h-2zm0-4v2h2V7h-2z"/>
+          </svg>
+          <span>{{ createBacklogItemForm.storyPoints().errors().map(f => f.message) }}</span>
+        </div>
+      }
+    </div>
+
+
+    <!-- Form Actions -->
+    <div class="form-actions">
+       <button type="button" class="btn btn-secondary">Cancel</button>
+      <button type="submit" class="btn btn-primary">Create Backlog Item</button>
+    </div>
+  </form>
+</div>
+
+

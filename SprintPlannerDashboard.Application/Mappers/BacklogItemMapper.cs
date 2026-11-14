@@ -15,7 +15,7 @@ namespace SprintPlannerDashboard.Application.Mappers
                 throw new ArgumentNullException(nameof(backlogItem));
             }
 
-            return new BacklogItemDto(PublicId: backlogItem.PublicId, Title: backlogItem.Title, Description: backlogItem.Description, StoryPoints: backlogItem.StoryPoints, SprintId: backlogItem.SprintId, Tasks: backlogItem.Tasks.Select(t => ProjectTaskMapper.ToDto(t)).ToList()!);
+            return new BacklogItemDto(PublicId: backlogItem.PublicId, CompletionPercentage: backlogItem.CompletionPercentage,Status: backlogItem.Status,Title: backlogItem.Title, Description: backlogItem.Description, StoryPoints: backlogItem.StoryPoints, SprintId: backlogItem.SprintId, backlogItem.ProjectBoardId,Tasks: backlogItem.Tasks.Select(t => ProjectTaskMapper.ToDto(t)).ToList()!);
         }
 
         public static BacklogItem? ToEntity(BaseDto dto)
@@ -51,7 +51,8 @@ namespace SprintPlannerDashboard.Application.Mappers
                 Title = backlogItemDto.Title,
                 Description = backlogItemDto.Description,
                 StoryPoints = backlogItemDto.StoryPoints,
-                SprintId = backlogItemDto.SprintId
+                SprintId = backlogItemDto.SprintId,
+                Status = backlogItemDto.Status,
             };
         }
         
@@ -67,6 +68,8 @@ namespace SprintPlannerDashboard.Application.Mappers
                 Title = updateBacklogItemDto.Title,
                 Description = updateBacklogItemDto.Description,
                 StoryPoints = updateBacklogItemDto.StoryPoints,
+                Status = updateBacklogItemDto.Status,
+
             };
             
         }
@@ -83,6 +86,8 @@ namespace SprintPlannerDashboard.Application.Mappers
                 Title = createBacklogItemDto.Title,
                 Description = createBacklogItemDto.Description,
                 StoryPoints = createBacklogItemDto.StoryPoints,
+                Status = createBacklogItemDto.Status,
+
             };
 
         }

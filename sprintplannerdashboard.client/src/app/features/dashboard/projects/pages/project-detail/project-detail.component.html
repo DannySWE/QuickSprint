@@ -1,0 +1,50 @@
+
+    <div class="project-detail-container">
+        @if(selectedProjectResource.hasValue()){
+
+            <h1 class="project-header">{{ selectedProjectResource.value()?.name || 'Project Detail' }}</h1>
+            <div class="project-metadata">
+                <p><strong class="meta-label">Project ID:</strong> <span class="meta-value">{{ selectedProjectResource.value()?.publicId || 'N/A' }}</span></p>
+                <p><strong class="meta-label">Owner ID:</strong> <span class="meta-value">{{ selectedProjectResource.value()?.projectOwnerId || 'N/A' }}</span></p>
+            </div>
+             <div class="action-buttons">
+                <button class="btn btn-danger" (click)="deleteProject()">Delete Project</button>
+                <button class="btn btn-primary" (click)="modifyProject()">Modify Project</button>
+            </div>
+        
+            <h2 class="section-title">Project Boards</h2>
+            <div class="action-buttons">
+                <button class="btn btn-primary" (click)="createBoard()">Create Project Board</button>
+            </div>
+                @if(selectedProjectResource.value()?.boards != undefined)
+                {
+                    <div class="project-board-list">
+                        @for (board of selectedProjectResource.value()?.boards; track board.publicId) {
+                            <div [routerLink]="['projectboard', board.publicId]" class="project-board-card">
+                                <h3 class="board-title">{{ board.name }}</h3>
+                                <p><strong class="meta-label">Board ID:</strong> <span class="meta-value">{{ board.publicId }}</span></p>
+                                <p><strong class="meta-label">Columns:</strong> <span class="meta-value">{{ board.columns?.join(', ') || 'N/A' }}</span></p>
+                                <p><strong class="meta-label">Sprints:</strong> <span class="meta-value">{{ board.sprints?.length || 0 }}</span></p>
+                                <p><strong class="meta-label">Backlog Items:</strong> <span class="meta-value">{{ board.backlogItems?.length || 0 }}</span></p>
+                            </div>
+                                }
+                    </div>
+                }
+                
+        
+            <ng-template #noBoards>
+                <p class="empty-message">No project boards configured for this project.</p>
+            </ng-template>
+        }
+        @else if(selectedProjectResource.isLoading())
+        {
+            <div>
+                <h2>Project is loading.</h2>
+            </div>
+        }
+        @else {
+            <div>
+                <h2>Selected Project is not found.</h2>
+            </div>
+        }
+    </div>

@@ -12,7 +12,7 @@ namespace SprintPlannerDashboard.Application.Mappers
         public static ProjectTaskDto ToDto(ProjectTask projectTask)
         {
 
-            return new ProjectTaskDto(Title: projectTask.Title, InProgress: projectTask.InProgress, Complete: projectTask.Complete, EstimatedHoursForCompletion: projectTask.EstimatedHoursForCompletion, BacklogItemId: projectTask.BacklogItemId, CompletionPercentage: projectTask.CompletionPercentage);
+            return new ProjectTaskDto(Id: projectTask.Id ,Title: projectTask.Title, InProgress: projectTask.InProgress, Complete: projectTask.Complete, EstimatedHoursForCompletion: projectTask.EstimatedHoursForCompletion, BacklogItemId: projectTask.BacklogItemId);
         }
 
         public static ProjectTask ToEntity(BaseDto dto)
@@ -42,7 +42,6 @@ namespace SprintPlannerDashboard.Application.Mappers
                 Complete = projectTaskDto.Complete,
                 EstimatedHoursForCompletion = projectTaskDto.EstimatedHoursForCompletion,
                 BacklogItemId = projectTaskDto.BacklogItemId,
-                CompletionPercentage = projectTaskDto.CompletionPercentage
             };
         }
 
@@ -54,8 +53,7 @@ namespace SprintPlannerDashboard.Application.Mappers
                 InProgress = createProjectTaskDto.InProgress,
                 Complete = createProjectTaskDto.Complete,
                 EstimatedHoursForCompletion = createProjectTaskDto.EstimatedHoursForCompletion,
-                BacklogItemId = createProjectTaskDto.BacklogItemId,
-                CompletionPercentage = createProjectTaskDto.CompletionPercentage
+                //BacklogItemId = createProjectTaskDto.BacklogItemId,
             };
         }
 
@@ -67,7 +65,6 @@ namespace SprintPlannerDashboard.Application.Mappers
                 InProgress = updateProjectTaskDto.InProgress,
                 Complete = updateProjectTaskDto.Complete,
                 EstimatedHoursForCompletion = updateProjectTaskDto.EstimatedHoursForCompletion,
-                CompletionPercentage = updateProjectTaskDto.CompletionPercentage
             };
         }
     }

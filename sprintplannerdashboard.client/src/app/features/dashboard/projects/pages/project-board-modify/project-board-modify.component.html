@@ -1,0 +1,46 @@
+<div class="form-container">
+  <!-- Form Header -->
+  <div class="form-header">
+    <h2 class="form-title">Modify Project Board</h2>
+    <p class="form-subtitle">Fill out this form to update your project board details.</p>
+  </div>
+
+  <!-- Form Body -->
+  <form (submit)="onSubmit($event)" novalidate>
+    <!-- Project Name Field -->
+    <div class="form-group" [class.has-error]="updateProjectBoardForm.name().invalid() && updateProjectBoardForm.name().touched()">
+      <label for="projectName" class="form-label">Project Board Name</label>
+      <div class="input-wrapper">
+        <input 
+          type="text"
+          id="projectName" 
+          class="form-control" 
+          [placeholder]="selectedProjectBoard.value()?.name"
+          [formField]="updateProjectBoardForm.name"
+          autocomplete="off"
+        >
+      </div>
+      
+      <!-- Reactive Modern Error Message -->
+      @if (updateProjectBoardForm.name().invalid()) {
+        <div class="error-message">
+          <svg class="error-icon" xmlns="http://w3.org" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm-1-11v6h2v-6h-2zm0-4v2h2V7h-2z"/>
+          </svg>
+          <span>{{ updateProjectBoardForm.name().errors().map(f => f.message) }}</span>
+        </div>
+      }
+    </div>
+
+    <!-- Additional Fields Placeholder (Matches Model Struct) -->
+    <!-- You can uncomment and style publicId / projectOwnerId similarly if needed later -->
+
+    <!-- Form Actions -->
+    <div class="form-actions">
+      <button type="button" class="btn btn-secondary">Cancel</button>
+      <button type="submit" class="btn btn-primary">Save Project</button>
+    </div>
+  </form>
+</div>
+
+

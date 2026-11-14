@@ -4,7 +4,7 @@ using System.Text;
 
 namespace SprintPlannerDashboard.Application.DTOs.ProjectTaskDtos
 {
-    public record CreateProjectTaskDto(string Title, bool InProgress, bool Complete, decimal EstimatedHoursForCompletion, int BacklogItemId, int CompletionPercentage) : BaseDto
+    public record CreateProjectTaskDto(string Title, bool InProgress, bool Complete, decimal EstimatedHoursForCompletion) : BaseDto
     {
     }
 }

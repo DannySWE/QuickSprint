@@ -1,0 +1,63 @@
+*{
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+ul{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    list-style: none;
+    width: 90rem;
+    column-gap: 2rem;
+    row-gap: 3rem;
+    margin-left: 22rem;
+    margin-top: 6rem;
+}
+
+quicksprint-project-card{
+    display: flex;
+    justify-content: center;
+}
+
+/* Added styling for the project list header/button */
+.project-list-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.section-title {
+    font-size: 2em;
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+.create-project-btn {
+    background-color: #3498db; /* Primary blue color */
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-size: 1em;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 10px rgba(52, 152, 219, 0.3);
+}
+
+.create-project-btn:hover {
+    background-color: #2980b9;
+    box-shadow: 0 6px 15px rgba(41, 128, 185, 0.4);
+}
+
+.create-project-btn:active {
+    background-color: #217fb7;
+    transform: translateY(1px);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+
+ul li:hover{
+    background-color: white;
+}

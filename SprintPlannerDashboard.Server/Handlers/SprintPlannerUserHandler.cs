@@ -4,6 +4,8 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.Tokens;
 using SprintPlannerDashboard.Application.DTOs.FormDtos;
 using SprintPlannerDashboard.Application.DTOs.SprintPlannerUserDtos;
+using SprintPlannerDashboard.Application.DTOs.TokenDtos;
+using SprintPlannerDashboard.Application.Services;
 using SprintPlannerDashboard.Domain.Entites;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
@@ -17,6 +19,9 @@ namespace SprintPlannerDashboard.Server.Handlers
         [FromBody] RegistrationFormDto registrationFormDto)
         {
             // Maps submitted form details to a new application user record
+            if (registrationFormDto.Password != registrationFormDto.VerifyPassword)
+                return TypedResults.BadRequest(new {  message = "Verify password doesn't match." });
+
             SprintPlannerUser user = new SprintPlannerUser()
             {
                 Email = registrationFormDto.Email,
@@ -34,7 +39,7 @@ namespace SprintPlannerDashboard.Server.Handlers
                 return Results.BadRequest(createdUser);
         }
 
-        public static async Task<IResult> LoginUser([FromServices] UserManager<SprintPlannerUser> userManager, [FromBody] LoginFormDto loginDto, [FromServices]IConfiguration config)
+        public static async Task<IResult> LoginUser([FromServices] UserManager<SprintPlannerUser> userManager, [FromBody] LoginFormDto loginDto, [FromServices]TokenService tokenService)
         {
             // Finds the user in the database by their email address
             var user = await userManager.FindByEmailAsync(loginDto.Email);
@@ -47,34 +52,51 @@ namespace SprintPlannerDashboard.Server.Handlers
             }
 
             // Safely extract token configurations (automatically reads merged User Secrets locally)
-            var jwtSecret = config["AppSettings:JWTSecret"] ?? throw new InvalidOperationException("Missing JWTSecret configuration.");
-            var issuer = config["AppSettings:Issuer"];
-            var audience = config["AppSettings:Audience"];
+            //var jwtSecret = config["AppSettings:JWTSecret"] ?? throw new InvalidOperationException("Missing JWTSecret configuration.");
+            //var issuer = config["AppSettings:Issuer"];
+            //var audience = config["AppSettings:Audience"];
 
-            var signInKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSecret));
-            var userRoles = await userManager.GetRolesAsync(user);
+            //var signInKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSecret));
+            //var userRoles = await userManager.GetRolesAsync(user);
 
-            var claims = new ClaimsIdentity(new[]
+            //var claims = new ClaimsIdentity(new[]
+            //{
+            //    new Claim("UserID", user.Id.ToString()),
+            //    new Claim("UserName", user.UserName ?? "Unknown"),
+            //    new Claim(ClaimTypes.Role, userRoles.FirstOrDefault() ?? "Unknown")
+            //});
+
+            //var tokenDescriptor = new SecurityTokenDescriptor
+            //{
+            //    Subject = claims,
+            //    Expires = DateTime.UtcNow.AddMinutes(10),
+            //    SigningCredentials = new SigningCredentials(signInKey, SecurityAlgorithms.HmacSha256Signature),
+            //    Issuer = issuer,
+            //    Audience = audience
+            //};
+
+            //var tokenHandler = new JwtSecurityTokenHandler();
+            //var securityToken = tokenHandler.CreateToken(tokenDescriptor);
+            //var token = tokenHandler.WriteToken(securityToken);
+
+            var accessToken = await tokenService.CreateToken(userManager, user);
+            var refreshToken = tokenService.CreateRefreshToken();
+
+            var daysConfig = "7";
+            var refreshTokenExpiryTime = DateTime.UtcNow.AddDays(double.Parse(daysConfig));
+
+            user.RefreshToken = refreshToken;
+            user.RefreshTokenExpiryTime = refreshTokenExpiryTime;
+
+            // Commit the changes to your persistent storage layer
+            var result = await userManager.UpdateAsync(user);
+            if (!result.Succeeded)
             {
-                new Claim("UserID", user.Id.ToString()),
-                new Claim("Country", "America"),
-                new Claim(ClaimTypes.Role, userRoles.FirstOrDefault() ?? "Unknown")
-            });
+                return TypedResults.StatusCode(StatusCodes.Status500InternalServerError);
+            }
 
-            var tokenDescriptor = new SecurityTokenDescriptor
-            {
-                Subject = claims,
-                Expires = DateTime.UtcNow.AddMinutes(10),
-                SigningCredentials = new SigningCredentials(signInKey, SecurityAlgorithms.HmacSha256Signature),
-                Issuer = issuer,
-                Audience = audience
-            };
-
-            var tokenHandler = new JwtSecurityTokenHandler();
-            var securityToken = tokenHandler.CreateToken(tokenDescriptor);
-            var token = tokenHandler.WriteToken(securityToken);
-
-            return TypedResults.Ok(new { token });
+            TokenDto tokenDto = new TokenDto(AccessToken: accessToken, RefreshToken: refreshToken, RefreshTokenExpiryTime: refreshTokenExpiryTime);
+            return TypedResults.Ok(tokenDto);
         }
 
         public static async Task<IResult> DeleteUser([FromServices] UserManager<SprintPlannerUser> userManager, [FromBody] UserDto userDto, IConfiguration _config)
@@ -125,6 +147,38 @@ namespace SprintPlannerDashboard.Server.Handlers
             {
                 return TypedResults.NotFound();
             }
+        }
+
+        public static async Task<IResult> Refresh([FromBody] TokenDto tokenDto, [FromServices] UserManager<SprintPlannerUser> userManager, [FromServices] TokenService tokenService)
+        {
+            // Extract the user identity from the expired access token
+            var principal = tokenService.GetPrincipalFromExpiredToken(tokenDto.AccessToken);
+            var userId = principal.Claims.First(u => u.Type == "UserID").Value;
+
+            if (userId is null) return TypedResults.Unauthorized();
+
+            // Look up the user using Identity
+            var user = await userManager.FindByIdAsync(userId.ToString());
+            if (user is null || user.RefreshToken != tokenDto.RefreshToken || user.RefreshTokenExpiryTime <= DateTime.UtcNow)
+            {
+                return TypedResults.Unauthorized(); // 0.6.1, 0.6.13
+            }
+
+            // Generate a fresh pair of tokens
+            var newAccessToken = tokenService.GenerateAccessToken(principal.Claims);
+            var newRefreshToken = tokenService.CreateRefreshToken();
+
+            // Save the new refresh token to the database (Token Rotation)
+            user.RefreshToken = newRefreshToken;
+            user.RefreshTokenExpiryTime = DateTime.UtcNow.AddDays(7);
+            await userManager.UpdateAsync(user);
+
+            return TypedResults.Ok(new
+            {
+                AccessToken = newAccessToken,
+                RefreshToken = newRefreshToken
+            });
+            
         }
     }
 }

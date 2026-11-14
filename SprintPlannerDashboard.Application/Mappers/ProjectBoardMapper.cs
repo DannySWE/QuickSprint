@@ -22,7 +22,7 @@ namespace SprintPlannerDashboard.Application.Mappers
             }
 
             // Create the DTO instance with the direct mappings
-            var dto = new ProjectBoardDto(Name:  projectBoard.Name, Columns: projectBoard.Columns, PublicId: projectBoard.PublicId, projectId: projectBoard.Id, SprintDtos: projectBoard.Sprints.Select(s => SprintMapper.ToDto(s)).ToList(), BacklogItemDtos: projectBoard.ProductBacklog.Select(b => BacklogItemMapper.ToDto(b)).ToList());
+            var dto = new ProjectBoardDto(Name:  projectBoard.Name, Columns: projectBoard.Columns, PublicId: projectBoard.PublicId, projectId: projectBoard.Id, Sprints: projectBoard.Sprints.Select(s => SprintMapper.ToDto(s)).ToList(), BacklogItems: projectBoard.ProductBacklog.Select(b => BacklogItemMapper.ToDto(b)).ToList());
 
             return dto;
         }
@@ -62,8 +62,8 @@ namespace SprintPlannerDashboard.Application.Mappers
                 ProjectId = projectBoardDto.projectId,
                 Name = projectBoardDto.Name,
                 Columns = projectBoardDto.Columns,
-                Sprints = projectBoardDto.SprintDtos.Select(s => SprintMapper.ToEntity(s)).ToList(),
-                ProductBacklog = projectBoardDto.BacklogItemDtos.Select(b => BacklogItemMapper.ToEntity(b)).ToList()!,
+                Sprints = projectBoardDto.Sprints.Select(s => SprintMapper.ToEntity(s)).ToList(),
+                ProductBacklog = projectBoardDto.BacklogItems.Select(b => BacklogItemMapper.ToEntity(b)).ToList()!,
             };
 
             return entity;
@@ -80,7 +80,6 @@ namespace SprintPlannerDashboard.Application.Mappers
             var entity = new ProjectBoard 
             {
                 Name = createProjectBoardDto.Name,
-                Columns = createProjectBoardDto.Columns,
                 Sprints = new List<Sprint>(),
                 ProductBacklog = new List<BacklogItem>()
             };
@@ -99,8 +98,8 @@ namespace SprintPlannerDashboard.Application.Mappers
             var entity = new ProjectBoard
             {
                 Name = updateProjectBoardDto.Name,
-                Columns = updateProjectBoardDto.Columns,
-                Sprints = updateProjectBoardDto.SprintDtos.Select(s => SprintMapper.ToEntity(s)).ToList(),
+                //Columns = updateProjectBoardDto.Columns,
+                //Sprints = updateProjectBoardDto.SprintDtos.Select(s => SprintMapper.ToEntity(s)).ToList(),
             };
 
             return entity;

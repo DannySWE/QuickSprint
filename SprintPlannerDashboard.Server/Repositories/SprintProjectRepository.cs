@@ -12,7 +12,15 @@ namespace SprintPlannerDashboard.Server.Repositories
         {
             try
             {
-                return await Context.Projects.FirstOrDefaultAsync(p => p.PublicId == publicId) ?? null!;
+                return await Context
+                    .Projects
+                    .AsNoTracking()
+                    .Include(p => p.Boards)
+                        .ThenInclude(pb => pb.Sprints)
+                    .Include(p => p.Boards)
+                        .ThenInclude(pb => pb.ProductBacklog)
+                    .AsSplitQuery()
+                    .FirstOrDefaultAsync(p => p.PublicId == publicId) ?? null!;
             }
             catch (Exception ex)
             {
@@ -25,13 +33,25 @@ namespace SprintPlannerDashboard.Server.Repositories
         {
             return await Context
                 .Projects
+                .AsNoTracking()
                 .Include(p => p.Boards)
+                    .ThenInclude(pb => pb.Sprints)
+                .Include(p => p.Boards)
+                .ThenInclude(bi => bi.ProductBacklog)
+                .AsSplitQuery()
                 .FirstAsync(p => p.PublicId == projectId);
         }
 
         public async Task<List<Project>> GetAllWithNavigationProperties()
         {
-            return await Context.Projects.Include(pb => pb.Boards).ToListAsync();
+            return await Context.Projects
+                .AsNoTracking()
+                .Include(p => p.Boards)
+                    .ThenInclude(pb => pb.Sprints)
+                .Include(p => p.Boards)
+                    .ThenInclude(pb => pb.ProductBacklog)
+                .AsSplitQuery()
+                .ToListAsync();
         }
     }
 }

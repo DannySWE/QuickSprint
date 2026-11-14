@@ -90,7 +90,6 @@ namespace SprintPlannerDashboard.Server.Handlers
             try
             {
                 projectTask.Title = updateProjectTaskDto.Title;
-                projectTask.CompletionPercentage = updateProjectTaskDto.CompletionPercentage;
                 projectTask.InProgress = updateProjectTaskDto.InProgress;
                 projectTask.EstimatedHoursForCompletion = updateProjectTaskDto.EstimatedHoursForCompletion;
 

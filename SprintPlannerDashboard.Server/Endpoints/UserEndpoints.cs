@@ -15,6 +15,7 @@ namespace SprintPlannerDashboard.Server.Endpoints
             userEndpoints.MapPost("/login", SprintPlannerUserHandler.LoginUser).AllowAnonymous();
             userEndpoints.MapDelete("/delete", SprintPlannerUserHandler.DeleteUser).AllowAnonymous();
             userEndpoints.MapGet("/userprofile", SprintPlannerUserHandler.GetUserProfile).RequireAuthorization();
+            userEndpoints.MapPost("/refresh", SprintPlannerUserHandler.Refresh);
             //adminEndpoints.MapGet("adminonly", AuthorizationHandler.AdminOnly).RequireAuthorization("RequireAdmin");
 
             return app;

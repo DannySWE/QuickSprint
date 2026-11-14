@@ -1,0 +1,10 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+
+.side-nav-container{
+    padding-top: 5.5rem;
+    position: absolute;
+    width: 200px;
+}

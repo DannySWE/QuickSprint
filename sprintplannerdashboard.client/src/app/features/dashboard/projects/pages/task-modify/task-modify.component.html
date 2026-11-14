@@ -1,0 +1,73 @@
+@if(this.projectService.selectedBacklogItemResource.hasValue())
+{
+
+    <div class="form-container">
+      <!-- Form Header -->
+      <div class="form-header">
+        <h2 class="form-title">Modify Task</h2>
+        <p class="form-subtitle">Fill out this form to modify your task.</p>
+      </div>
+    
+      <!-- Form Body -->
+      <form (submit)="onSubmit($event)" novalidate>
+        <!-- Backlog Item Title Field -->
+        <div class="form-group" [class.has-error]="updateTaskForm.title().invalid() && updateTaskForm.title().touched()">
+          <label for="projectName" class="form-label">Task Title</label>
+          <div class="input-wrapper">
+            <input 
+              type="text"
+              id="projectName" 
+              class="form-control" 
+              placeholder="Task Title"
+              [formField]="updateTaskForm.title"
+              autocomplete="off"
+            >
+          </div>
+          
+          
+          <!-- Reactive Modern Error Message -->
+          @if (updateTaskForm.title().invalid()) {
+            <div class="error-message">
+              <svg class="error-icon" xmlns="http://w3.org" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm-1-11v6h2v-6h-2zm0-4v2h2V7h-2z"/>
+              </svg>
+              <span>{{ updateTaskForm.title().errors().map(f => f.message) }}</span>
+            </div>
+          }
+        </div>
+        
+    
+        <!-- Task ETA Field -->
+        <div class="form-group" [class.has-error]="updateTaskForm.estimatedHoursForCompletion().invalid() && updateTaskForm.estimatedHoursForCompletion().touched()">
+          <label for="sprintGoal" class="form-label">Task Estimated Hours To Complete</label>
+          <div class="input-wrapper">
+            <input 
+              type="number"
+              id="sprintGoal" 
+              class="form-control" 
+              placeholder="e.g., Launch new authentication flow"
+              [formField]="updateTaskForm.estimatedHoursForCompletion"
+              autocomplete="off"
+            >
+          </div>
+          @if (updateTaskForm.estimatedHoursForCompletion().invalid()) {
+            <div class="error-message">
+              <svg class="error-icon" xmlns="http://w3.org" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm-1-11v6h2v-6h-2zm0-4v2h2V7h-2z"/>
+              </svg>
+              <span>{{ updateTaskForm.estimatedHoursForCompletion().errors().map(f => f.message) }}</span>
+            </div>
+          }
+        </div>
+    
+    
+        <!-- Form Actions -->
+        <div class="form-actions">
+           <button type="button" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Task</button>
+        </div>
+      </form>
+    </div>
+}
+
+

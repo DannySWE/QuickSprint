@@ -1,0 +1,184 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+a {
+  text-decoration: none;
+  display: inline-block;
+}
+
+section {
+  display:flex;
+  width: 100%;
+  justify-content: center;
+  z-index: 10;
+}
+section .card {
+  position: relative;
+  z-index: 555;
+  min-height: 10rem;
+  width: 100%;
+  display: grid;
+  place-content: center;
+  place-items: center;
+  text-align: center;
+  position: relative;
+  box-shadow: 0.063em 0.75em 1.563em rgba(0, 0, 0, 0.78);
+  border-radius: 2.25rem;
+}
+section .card::before {
+  position: absolute;
+  content: "";
+  top: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 2.25rem;
+  z-index: -1;
+  border: 0.155rem solid transparent;
+  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: destination-out;
+  mask-composite: exclude;
+}
+section .card-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.3em 0.5em 0em 1.5em;
+}
+section .card-header .date {
+  color: #ddd;
+}
+section .card-header svg {
+  color: #fff;
+  width: 2.5rem;
+  cursor: pointer;
+}
+section .card-body {
+  position: absolute;
+  width: 100%;
+  display: block;
+  top: 40.7%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 2.7em 1.25em 2.6em 1.5em;
+}
+section .card-body h3 {
+  color: #fff;
+  font-size: 1.075rem;
+  margin-top: 0.625em;
+  margin-bottom: 0.188em;
+  text-transform: capitalize;
+  font-weight: 600;
+}
+section .card-body p {
+  color: #ddd;
+  font-size: 0.88rem;
+  letter-spacing: 0.031rem;
+}
+section .card-body .progress {
+  margin-top: 2.038rem;
+}
+section .card-body .progress .progress-bar {
+  position: relative;
+  width: 85%;
+  background: #363636;
+  height: 0.313rem;
+  display: block;
+  border-radius: 3.125rem;
+}
+section .card-body .progress .progress-bar:after {
+  position: absolute;
+  content: "";
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 100%;
+  display: block;
+  border-radius: 3.125rem;
+}
+section .card-body .progress span:first-of-type {
+  color: #fff;
+  text-align: left;
+  font-weight: 600;
+  width: 100%;
+  display: block;
+  margin-bottom: 0.313rem;
+}
+section .card-body .progress span {
+  margin-top: -0.7rem;
+  text-align: right;
+  display: block;
+  color: #fff;
+}
+section .card-footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  border-top: 0.063rem solid #292929;
+  display: flex;
+  justify-content: space-between;
+  padding: 0.1em 1.25em 0em 1.5em;
+  background: #382488;
+  border-bottom-left-radius: 2.25rem;
+  border-bottom-right-radius: 2.25rem;
+}
+section .card-footer ul {
+  display: flex;
+  align-items: center;
+}
+section .card-footer ul li {
+  list-style-type: none;
+  display: flex;
+  margin-right: -0.625rem;
+}
+section .card-footer ul li img {
+  border-radius: 50%;
+  width: 1.875rem;
+  height: 1.875rem;
+  object-fit: cover;
+}
+section .card-footer .btn-add {
+  width: 1.375rem;
+  height: 1.375rem;
+  border-radius: 50%;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+section .card-footer .btn-add svg {
+  width: 1rem;
+}
+section .card-footer .btn-countdown {
+  background: #2b1b69;
+  color: #fff;
+  border-radius: 2em;
+  padding: 0.325rem 0.9rem;
+  font-size: .8rem;
+}
+section .green {
+  background: radial-gradient(ellipse at right top, rgba(45, 10, 141, 0.929) 0%, #6647e0 47%, #6c57c0 100%);
+}
+section .green:before {
+  background: linear-gradient(45deg, #232228, #232228, #232228, #232228, #7a29d6d5) border-box;
+}
+section .green .btn-add {
+  background: #6c01c3;
+}
+section .green .progress-bar:after {
+  width: 90%;
+  background: #f1fffd;
+}
+section .green .btn-countdown:hover {
+  background: #5501c3;
+}

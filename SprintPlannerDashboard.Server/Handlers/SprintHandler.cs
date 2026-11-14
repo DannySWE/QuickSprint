@@ -95,14 +95,13 @@ namespace SprintPlannerDashboard.Server.Handlers
                 sprint.Name = updateSprintDto.Name;
                 sprint.Goal = updateSprintDto.Goal;
                 sprint.Status = updateSprintDto.Status;
-                sprint.CapacityStoryPoints = updateSprintDto.CapacityStoryPoints;
-                sprint.CommittedStoryPoints = updateSprintDto.CommittedStoryPoints;
-                sprint.CompletedStoryPoints = updateSprintDto.CompletedStoryPoints;
                 sprint.StartDate = updateSprintDto.StartDate;
                 sprint.EndDate = updateSprintDto.EndDate;
 
+                sprint.UpdatedAt = DateTime.UtcNow;
+
                 await sprintRepository.UpdateAsync(sprint);
-                return TypedResults.Ok<Sprint>(sprint);
+                return TypedResults.Ok();
             }
             catch (Exception ex)
             {

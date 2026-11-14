@@ -2,12 +2,12 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace SprintPlannerDashboard.Application.Enums
+namespace SprintPlannerDashboard.Domain.Enums
 {
     public enum SprintStatus
     {
         Future,
-        Active,
-        Closed
+        InProgress,
+        Complete
     }
 }

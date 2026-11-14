@@ -1,0 +1,317 @@
+/* --- NEW OVERVIEW SECTION STYLES --- */
+.details-card {
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0; /* Subtle border for definition */
+    padding: 40px;
+    border-radius: 14px; /* Slightly larger radius for card feel */
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.05); /* Lighter, spread-out shadow */
+    margin-bottom: 40px;
+}
+
+.card-header-info {
+    border-bottom: 1px solid #eeeeee;
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+}
+
+.overview-title {
+    color: #2c3e50; /* Deep blue/grey */
+    margin: 0;
+    font-size: 1.8em;
+    font-weight: 700;
+}
+
+.item-subtitle {
+    color: #7f8c8d;
+    margin-top: 5px;
+    font-size: 1em;
+}
+
+.overview-grid {
+    display: grid;
+    /* Updated to a flexible 2-column grid layout for the general structure */
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 30px;
+}
+
+/* Ensures the first and last elements (Title and Description) span all available columns */
+.overview-item.full-width {
+    grid-column: 1 / -1;
+}
+
+/* Styling adjustment: For the Progress Item's parent structure (the container that holds the label and the bar) */
+.overview-item:has(> .progress-wrapper) {
+    display: flex;
+    flex-direction: column; /* Stack Label and Wrapper vertically inside its grid cell */
+}
+
+.overview-item {
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    padding: 0;
+}
+
+/* Story Points Styling */
+.story-points {
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    padding: 10px;
+    display: inline-block;
+    font-size: 1.1em;
+    font-weight: 600;
+    color: #2980b9; /* Blue accent for points */
+}
+
+/* Description Styling */
+.description-text {
+    margin-top: 5px;
+    margin-bottom: 0;
+    color: #555;
+    line-height: 1.6;
+}
+
+/* Progress Bar Styling (Crucial for horizontal alignment) */
+.progress-wrapper {
+    align-items: center;
+    width: 100%; /* Allow it to fill the entire width of the grid cell */
+    margin-top: 0; /* Removed unnecessary margin top */
+}
+
+.progress-bar-outer {
+    flex-grow: 1; 
+    background-color: #e0e0e0;
+    border-radius: 10px;
+    height: 10px;
+    overflow: hidden;
+    margin-right: 1px;
+    flex-basis: 150px; /* Keep a reasonable constraint */
+    min-width: 100px;
+    margin-top: 5px;
+}
+
+.progress-bar {
+    height: 100%;
+    background-color: #2ecc71; /* Green accent for progress */
+    transition: width 0.5s ease-in-out;
+}
+
+.progress-text {
+    font-size: 1em;
+    color: #555;
+    min-width: 50px; 
+}
+
+/* General Card Shadow Class */
+.card-shadow {
+    /* Keeping the original shadow class name if other components use it, but using it on the new card */
+}
+
+/* backlogitem task board styling */
+.backlogitem-task-board-container{
+    justify-self: center;
+    padding: 20px;
+    background-color: #f7f9fb;
+    color: #333;
+    max-width: 75%;
+    min-width: 75%;
+}
+
+.backlogitem-task-board-container h1 {
+    color: #2c3e50;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 10px;
+    display: inline-block;
+}
+
+
+/* Task Board Styling */
+.task-board {
+    margin-top: 30px;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.task-columns {
+    display: flex;
+    gap: 20px;
+    padding-top: 15px;
+    overflow-x: auto; /* Allows horizontal scrolling if many columns */
+}
+
+.task-column {
+    flex: 1;
+    min-width: 250px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    min-height: 100px;
+}
+
+.task-column h4 {
+    color: #555;
+    margin-top: 0;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 5px;
+}
+
+.task-card-small {
+    background-color: #ecf0f1;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    border-left: 4px solid #3498db; /* Default border */
+    transition: background-color 0.15s, box-shadow 0.15s; /* Added transition */
+    display: flex;
+    flex-direction: column;
+}
+
+.task-card-small:hover {
+    background-color: #dce1e3; /* Slightly darker background on hover */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow lift */
+    transform: translateY(-2px);
+}
+
+/* Styling for the container that holds buttons below the card */
+.task-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+/* New area for actions placed outside the loop structure */
+.column-actions {
+    display: flex;
+    justify-content: center; /* <--- THIS CENTERS THE BUTTONS */
+    gap: 10px;
+    margin-top: 20px; /* Increased spacing */
+    padding-top: 10px;
+    border-top: 1px solid #eee;
+}
+
+/* Base styling for all action buttons */
+.action-button {
+    padding: 5px 10px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.15s;
+    font-weight: bold;
+}
+
+/* Specific button styles */
+.commit-btn {
+    background-color: #2ecc71; /* Green */
+    color: white;
+}
+.commit-btn:disabled {
+    background-color: #aecaba; /* Green */
+    color: white;
+}
+.commit-btn:disabled:hover {
+    background-color: #aecaba; /* Green */
+    color: white;
+}
+.commit-btn:hover {
+    background-color: #27ae60;
+}
+
+.finish-btn {
+    background-color: #3498db; /* Blue */
+    color: white;
+}
+.finish-btn:disabled {
+    background-color: #bac5cc; /* Green */
+    color: white;
+}
+.finish-btn:disabled:hover {
+    background-color: #b5cddd; /* Green */
+    color: white;
+}
+.finish-btn:hover {
+    background-color: #2980b9;
+}
+
+.revert-btn {
+    background-color: #e74c3c; /* Red */
+    color: white;
+}
+
+.revert-btn:disabled {
+    background-color: #bac5cc; /* Green */
+    color: white;
+}
+.revert-btn:disabled:hover {
+    background-color: #dfc9c7; /* Green */
+    color: white;
+}
+
+.revert-btn:hover {
+    background-color: #c0392b;
+}
+
+/* Status specific coloring for small task cards */
+.task-card-small.in-progress {
+    border-left-color: #f39c12;
+}
+.task-card-small.completed {
+    border-left-color: #2ecc71;
+}
+.task-card-small.not-active {
+    border-left-color: #bdc3c7;
+}
+
+/* --- Action Buttons Styling --- */
+.action-buttons {
+    margin-top: 30px; /* Space below the overview card */
+    display: flex;
+    justify-content: space-evenly;
+    gap: 15px;
+}
+
+.btn {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.2s, transform 0.1s;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-primary {
+    background-color: #007bff; /* Standard primary blue */
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.3);
+}
+
+
+
+.btn-danger {
+    background-color: #dc3545; /* Danger red */
+    color: white;
+}
+
+.btn-danger:hover {
+    background-color: #c82333;
+    box-shadow: 0 4px 10px rgba(220, 53, 69, 0.3);
+}
+
+.btn-create {
+    background-color: #2ecc71; /* Green */
+    color: white;
+}
+
+.btn-create:hover {
+    background-color: #27ae60;
+}

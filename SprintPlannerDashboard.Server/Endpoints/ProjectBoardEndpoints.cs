@@ -24,6 +24,7 @@ namespace SprintPlannerDashboard.Server.Endpoints
 
             boardContextGroup.MapGet("", ProjectBoardHandler.GetAllProjectBoardsAsync).WithName("GetAllProjectBoards").RequireAuthorization();
             boardContextGroup.MapGet($"/{RoutingConfig.PROJECTBOARD_ROUTE_ID}", ProjectBoardHandler.GetProjectBoardAsync).WithName("GetProjectBoard").RequireAuthorization();
+            boardContextGroup.MapDelete($"/{RoutingConfig.PROJECTBOARD_ROUTE_ID}", ProjectBoardHandler.DeleteProjectBoard).RequireAuthorization().WithName("DeleteProjectBoard");
 
             return app;
         }

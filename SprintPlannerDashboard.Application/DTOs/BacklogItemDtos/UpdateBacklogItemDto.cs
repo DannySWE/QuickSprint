@@ -6,7 +6,7 @@ using System.Text;
 
 namespace SprintPlannerDashboard.Application.DTOs.BacklogItemDtos
 {
-    public record UpdateBacklogItemDto(string Title, string Description, int StoryPoints):BaseDto
+    public record UpdateBacklogItemDto(string Title, string Description, int StoryPoints, string Status):BaseDto
     {
         
     }
