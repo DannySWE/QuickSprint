@@ -18,6 +18,7 @@ import { BacklogItemCreateComponent } from './features/dashboard/projects/pages/
 import { BacklogItemModifyComponent } from './features/dashboard/projects/pages/backlog-item-modify/backlog-item-modify.component';
 import { TaskCreateComponent } from './features/dashboard/projects/pages/task-create/task-create.component';
 import { TaskModifyComponent } from './features/dashboard/projects/pages/task-modify/task-modify.component';
+import { ErrorComponent } from './features/dashboard/error/error.component';
 
 export const routes: Routes = [
   {
@@ -38,6 +39,10 @@ export const routes: Routes = [
     data: {claimReq: (c: any) => c.role == "User" || c.role == "Admin"},
     component: DashboardComponent,
     children: [
+      {
+        path: 'error',
+        component: ErrorComponent
+      },
       {
         path: 'projects',
         component: ProjectListComponent,

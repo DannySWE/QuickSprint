@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="SprintPlannerDashboard.AppHost/SprintPlannerDashboard.AppHost.csproj" Id="adcdcbd5-e039-47c2-baba-189d3596b8d9" />
   <Project Path="SprintPlannerDashboard.Application/SprintPlannerDashboard.Application.csproj" />
   <Project Path="sprintplannerdashboard.client/sprintplannerdashboard.client.esproj">
     <Build />
@@ -6,4 +7,5 @@
   </Project>
   <Project Path="SprintPlannerDashboard.Domain/SprintPlannerDashboard.Domain.csproj" />
   <Project Path="SprintPlannerDashboard.Server/SprintPlannerDashboard.Server.csproj" />
+  <Project Path="SprintPlannerDashboard.ServiceDefaults/SprintPlannerDashboard.ServiceDefaults.csproj" Id="e9d1150c-5eab-40ce-b636-3670f1a3b3fe" />
 </Solution>

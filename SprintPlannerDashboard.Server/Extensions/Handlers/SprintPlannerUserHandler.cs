@@ -11,16 +11,27 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
 
-namespace SprintPlannerDashboard.Server.Handlers
+namespace SprintPlannerDashboard.Server.Extensions.Handlers
 {
     public static class SprintPlannerUserHandler
     {
-        public static async Task<IResult> RegisterUser([FromServices] UserManager<SprintPlannerUser> userManager,
-        [FromBody] RegistrationFormDto registrationFormDto)
+        public static async Task<IResult> RegisterUser(
+            [FromServices] UserManager<SprintPlannerUser> userManager,
+            [FromBody] RegistrationFormDto registrationFormDto,
+            ILoggerFactory loggerFactory)
         {
+            var logger = loggerFactory.CreateLogger(nameof(SprintPlannerUserHandler));
+            logger.LogInformation($"User is trying to register an account email: {registrationFormDto.Email}");
+
             // Maps submitted form details to a new application user record
             if (registrationFormDto.Password != registrationFormDto.VerifyPassword)
                 return TypedResults.BadRequest(new {  message = "Verify password doesn't match." });
+
+            if (registrationFormDto is null)
+            {
+                logger.LogWarning("RegisterUser failed: RegistrationFormDto is null.");
+                return TypedResults.BadRequest(new { message = "RegistrationFormDto is null." });
+            }
 
             SprintPlannerUser user = new SprintPlannerUser()
             {
@@ -34,50 +45,34 @@ namespace SprintPlannerDashboard.Server.Handlers
 
             // Returns a 200 OK status if successful, or a 400 Bad Request status with errors if it fails
             if (createdUser.Succeeded)
+            {
+                logger.LogWarning($"RegisterUser Successful: Created user {user.Email}");
                 return Results.Ok(createdUser);
+            }
             else
+            {
+                logger.LogWarning($"RegisterUser failed: Failed to create user {user.Email}");
                 return Results.BadRequest(createdUser);
+            }
         }
 
-        public static async Task<IResult> LoginUser([FromServices] UserManager<SprintPlannerUser> userManager, [FromBody] LoginFormDto loginDto, [FromServices]TokenService tokenService)
+        public static async Task<IResult> LoginUser(
+            [FromServices] UserManager<SprintPlannerUser> userManager, 
+            [FromBody] LoginFormDto loginDto,
+            [FromServices]TokenService tokenService,
+            ILoggerFactory loggerFactory)
         {
             // Finds the user in the database by their email address
             var user = await userManager.FindByEmailAsync(loginDto.Email);
+            var logger = loggerFactory.CreateLogger(nameof(SprintPlannerUserHandler));
 
             // Checks if the user exists and if the submitted password is correct
             // Fail early if user doesn't exist or password matches incorrectly
             if (user == null || !await userManager.CheckPasswordAsync(user, loginDto.Password))
             {
+                logger.LogWarning($"LoginUser failed: Failed to login user, invalid password or null user");
                 return TypedResults.BadRequest(new { message = "Email or password is incorrect." });
             }
-
-            // Safely extract token configurations (automatically reads merged User Secrets locally)
-            //var jwtSecret = config["AppSettings:JWTSecret"] ?? throw new InvalidOperationException("Missing JWTSecret configuration.");
-            //var issuer = config["AppSettings:Issuer"];
-            //var audience = config["AppSettings:Audience"];
-
-            //var signInKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSecret));
-            //var userRoles = await userManager.GetRolesAsync(user);
-
-            //var claims = new ClaimsIdentity(new[]
-            //{
-            //    new Claim("UserID", user.Id.ToString()),
-            //    new Claim("UserName", user.UserName ?? "Unknown"),
-            //    new Claim(ClaimTypes.Role, userRoles.FirstOrDefault() ?? "Unknown")
-            //});
-
-            //var tokenDescriptor = new SecurityTokenDescriptor
-            //{
-            //    Subject = claims,
-            //    Expires = DateTime.UtcNow.AddMinutes(10),
-            //    SigningCredentials = new SigningCredentials(signInKey, SecurityAlgorithms.HmacSha256Signature),
-            //    Issuer = issuer,
-            //    Audience = audience
-            //};
-
-            //var tokenHandler = new JwtSecurityTokenHandler();
-            //var securityToken = tokenHandler.CreateToken(tokenDescriptor);
-            //var token = tokenHandler.WriteToken(securityToken);
 
             var accessToken = await tokenService.CreateToken(userManager, user);
             var refreshToken = tokenService.CreateRefreshToken();
@@ -92,27 +87,37 @@ namespace SprintPlannerDashboard.Server.Handlers
             var result = await userManager.UpdateAsync(user);
             if (!result.Succeeded)
             {
+                logger.LogWarning($"LoginUser failed: Failed to commit changes to user: {user.Email}");
                 return TypedResults.StatusCode(StatusCodes.Status500InternalServerError);
             }
 
             TokenDto tokenDto = new TokenDto(AccessToken: accessToken, RefreshToken: refreshToken, RefreshTokenExpiryTime: refreshTokenExpiryTime);
+            logger.LogWarning($"LoginUser sucessful: logged in user: {user.Email}");
             return TypedResults.Ok(tokenDto);
         }
 
-        public static async Task<IResult> DeleteUser([FromServices] UserManager<SprintPlannerUser> userManager, [FromBody] UserDto userDto, IConfiguration _config)
+        public static async Task<IResult> DeleteUser(
+            [FromServices] UserManager<SprintPlannerUser> userManager,
+            [FromBody] UserDto userDto, IConfiguration _config,
+            ILoggerFactory loggerFactory)
         {
             // Finds the user in the database by their email address
             var user = await userManager.FindByEmailAsync(userDto.Email);
+            var logger = loggerFactory.CreateLogger(nameof(SprintPlannerUserHandler));
 
             // Checks if the user exists and if the submitted password is correct
             if (user != null && await userManager.CheckPasswordAsync(user, userDto.Password))
             {
-
+                logger.LogInformation($"DeleteUser successful: Deleted user {user.Email}");
                 await userManager.DeleteAsync(user);
                 return TypedResults.NoContent();
             }
             // Returns a 400 Bad Request response if the email or password is wrong
-            else return Results.BadRequest(new { message = "Email or password is incorrect." });
+            else
+            {
+                logger.LogWarning($"DeleteUser failed: failed to delete user: user null or email/password is incorrect.");
+                return Results.BadRequest(new { message = "Email or password is incorrect." });
+            }
         }
 
         [Authorize]

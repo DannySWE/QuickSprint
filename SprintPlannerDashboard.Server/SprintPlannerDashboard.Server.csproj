@@ -27,6 +27,7 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
+    <PackageReference Include="Scalar.AspNetCore" Version="3.2.1" />
   </ItemGroup>
 
   <ItemGroup>
@@ -35,10 +36,7 @@
     <ProjectReference Include="..\sprintplannerdashboard.client\sprintplannerdashboard.client.esproj">
       <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
     </ProjectReference>
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="Extensions\" />
+    <ProjectReference Include="..\SprintPlannerDashboard.ServiceDefaults\SprintPlannerDashboard.ServiceDefaults.csproj" />
   </ItemGroup>
 
 </Project>
