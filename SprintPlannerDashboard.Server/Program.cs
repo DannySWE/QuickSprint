@@ -64,6 +64,7 @@ builder.Services.AddDbContext<SprintPlannerUserDbContext>(options =>
     //sql server user database connection string via user secrets
     options.UseSqlServer(builder.Configuration["ConnectionStrings:SprintPlannerAppConnectionStringUsers"]);
 });
+builder.EnrichSqlServerDbContext<SprintPlannerDbContext>();
 
 //Adds roles store for the specified user class and context
 builder.Services

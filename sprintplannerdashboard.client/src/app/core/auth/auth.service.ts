@@ -1,5 +1,5 @@
 import { HttpClient, httpResource } from '@angular/common/http';
-import { inject, Service } from '@angular/core';
+import { inject, Service, signal } from '@angular/core';
 import { LoginFormModel } from '../../features/user/login/models/login-form-model';
 import { LOCAL_STORAGE_TOKEN_KEY } from '../../shared/paths';
 import { RegisterFormModel } from '../../features/user/register/models/register-form-model';
@@ -10,6 +10,7 @@ import { TokenModel } from '../../features/user/login/models/token-model';
 export class AuthService {
     http = inject(HttpClient);
     baseUrl = '/api';
+    loggedInToken = signal<string | null>('');
 
     private readonly REFRESH_TOKEN_KEY = 'refreshToken';
     private readonly EXPIRY_TOKEN_KEY = 'refreshTokenExpiryTime';
@@ -31,8 +32,34 @@ export class AuthService {
     // if true then the user is logged in.
     isLoggedIn()
     {
-        return localStorage.getItem(LOCAL_STORAGE_TOKEN_KEY) != null ? true:false;
+        // this.loggedInToken.set(localStorage.getItem(LOCAL_STORAGE_TOKEN_KEY));
+        // return localStorage.getItem(LOCAL_STORAGE_TOKEN_KEY) != null ? true:false;
+        const token = localStorage.getItem(LOCAL_STORAGE_TOKEN_KEY);
+
+        if (!token || this.isTokenExpired(token)) {
+            this.deleteTokens();
+            return false;
+        }
+
+        this.loggedInToken.set(token);
+        return true;
+}
+
+private isTokenExpired(token: string): boolean {
+  try {
+    const payloadBase64 = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+    const payload = JSON.parse(atob(payloadBase64));
+
+    if (!payload.exp) {
+      return false;
     }
+
+    // JWT 'exp' is in seconds; Date.now() is in milliseconds
+    return payload.exp * 1000 <= Date.now();
+  } catch {
+    return true;
+  }
+}
 
     getTokens()
     {
@@ -48,6 +75,8 @@ export class AuthService {
         localStorage.removeItem(LOCAL_STORAGE_TOKEN_KEY);
         localStorage.removeItem(this.REFRESH_TOKEN_KEY);
         localStorage.removeItem(this.EXPIRY_TOKEN_KEY);
+        this.loggedInToken.set(null);
+
     }
 
     storeTokens(tokens: TokenModel) {

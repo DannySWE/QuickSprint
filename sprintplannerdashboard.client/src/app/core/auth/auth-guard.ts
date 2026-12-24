@@ -4,12 +4,14 @@ import { AuthService } from './auth.service';
 
 export const authGuard: CanActivateChildFn = (route, state) => {
 
+  type ClaimPredicate = (claims: any) => boolean;
   const authService = inject(AuthService);
   const router = inject(Router);
 
   if(authService.isLoggedIn())
   {
-    const claimReq = route.data['claimReq'] as Function;
+    const claimReq = route.data['claimReq'] as ClaimPredicate | undefined;
+
     if(claimReq)
     {
       const claims = authService.getClaims();
@@ -22,7 +24,6 @@ export const authGuard: CanActivateChildFn = (route, state) => {
     return true;
   }
   else{
-    router.navigateByUrl('/home');
-    return false;
+    return router.createUrlTree(['/home']);
   }
 };

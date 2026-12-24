@@ -36,6 +36,7 @@ export const routes: Routes = [
   {
     path: 'dashboard',
     canActivateChild: [authGuard],
+    canActivate: [authGuard],
     data: {claimReq: (c: any) => c.role == "User" || c.role == "Admin"},
     component: DashboardComponent,
     children: [

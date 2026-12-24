@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, effect, inject, OnInit } from '@angular/core';
 import { AuthService } from '../../core/auth/auth.service';
 import { Router, RouterOutlet } from '@angular/router';
 import { SideNavComponent } from '../../shared/features/side-nav/side-nav.component';
@@ -13,7 +13,16 @@ import { SideNavComponent } from '../../shared/features/side-nav/side-nav.compon
 export class DashboardComponent implements OnInit{
   
   authService = inject(AuthService);
-  router = inject(Router)
+  router = inject(Router);
+
+  constructor() {
+    let loggedInEffect = effect(() => {
+    if(!this.authService.loggedInToken())
+    {
+      this.router.navigateByUrl('/home');
+    }
+    });
+  }
 
   ngOnInit(): void {
     if(!this.authService.isLoggedIn())

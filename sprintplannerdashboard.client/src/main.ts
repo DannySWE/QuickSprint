@@ -3,7 +3,7 @@ import { provideBrowserGlobalErrorListeners, importProvidersFrom } from '@angula
 import { HttpClientModule, provideHttpClient, withInterceptors } from '@angular/common/http';
 import { AppRoutingModule, routes } from './app/app-routing-module';
 import { App } from './app/app';
-import { provideRouter, withComponentInputBinding, withDebugTracing } from '@angular/router';
+import { provideRouter, withComponentInputBinding, withDebugTracing, withRouterConfig } from '@angular/router';
 import { authInterceptor } from './app/core/auth/auth-interceptor';
 
 bootstrapApplication(App, {
@@ -11,7 +11,9 @@ bootstrapApplication(App, {
     importProvidersFrom(BrowserModule, HttpClientModule, AppRoutingModule),
     provideBrowserGlobalErrorListeners(),
     provideHttpClient(),
-    provideRouter(routes, withComponentInputBinding()),
+    provideRouter(routes,
+      withComponentInputBinding(),
+    withRouterConfig({paramsInheritanceStrategy: 'always'})),
     provideHttpClient(withInterceptors([authInterceptor]))
 
   ],

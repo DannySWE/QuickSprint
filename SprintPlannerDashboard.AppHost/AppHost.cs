@@ -2,8 +2,17 @@ using Projects;
 
 var builder = DistributedApplication.CreateBuilder(args);
 
-builder.AddDotnetProject("SprintPlannerDashboard-Server", "../SprintPlannerDashboard.Server/SprintPlannerDashboard.Server.csproj");
-//builder.AddProject("SprintPlannerDashboard-Client", "../sprintPlannerDashboard.client/sprintPlannerDashboard.client.esproj");
+var sprintPlannerDb = builder.AddConnectionString
+    ("SprintPlannerAppConnectionString");
+
+var api = builder.AddDotnetProject("SprintPlannerDashboardServer", "../SprintPlannerDashboard.Server/SprintPlannerDashboard.Server.csproj")
+    .WithReference(sprintPlannerDb);
+
+var frontend = builder.AddJavaScriptApp("SprintPlannerDashboardServerClient", "../sprintplannerdashboard.client", runScriptName: "start")
+    .WithReference(api)
+    .WaitFor(api)
+    .WithHttpsEndpoint(env: "PORT")
+    .WithExternalHttpEndpoints();
 
 
 builder.Build().Run();
